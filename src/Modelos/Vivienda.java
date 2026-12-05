@@ -178,6 +178,42 @@ public class Vivienda {
         );
     }
 
+    // Metodo pinta vivienda para el propietario (aún quedan añadir algunas funcionalidades)
+    public String pintaViviendaPropietario() {
+
+        return """
+  
+                                               /\\\\
+                                              /  \\\\
+                                             /    \\\\
+                                            /      \\\\
+                                           /        \\\\
+                                          /__________\\\\
+                                           |  _  _  |
+                                           | |_||_| |
+                                           |   __   |
+                                           |__|  |__|
+                            +-------------------------------------------------------+
+                            | %-53.53s |
+                            +------------------+------------------------------------+
+                            | Identificador    | %-34.34s |
+                            | Localidad        | %-34.34s |
+                            | Dirección        | %-34.34s |
+                            | Máx. huéspedes   | %-34d |
+                            | Precio por noche | %-34s |
+                            | Disponible       | %-34.34s |
+                            +------------------+------------------------------------+
+                            """.formatted(
+                identificador,
+                nombre.toUpperCase(),
+                localidad,
+                direccion,
+                numeroMaxHuespedes,
+                String.format("%.2f €", precioNoche),
+                estaDisponible ? "Sí" : "No"
+        );
+    }
+
 
     @Override
     public String toString() {
