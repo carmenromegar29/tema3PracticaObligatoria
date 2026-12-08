@@ -5,9 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2b5220f5-1ccb-4f7d-ac96-267477841343" name="Changes" comment="Untracked files">
-      <change afterPath="$PROJECT_DIR$/src/Modelos/Usuario.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Modelos/Reserva.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Modelos/Propietario.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Modelos/Propietario.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/MainPruebas.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MainPruebas.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Modelos/Usuario.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Modelos/Usuario.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

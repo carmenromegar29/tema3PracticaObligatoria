@@ -15,9 +15,9 @@ public class Usuario {
     // todo private Reserva reserva2;
 
     // CONSTRUCTOR
-    public Usuario(int identificador, String nombre, String email, String clave, String telefono) {
+    public Usuario(String nombre, String email, String clave, String telefono) {
         usuariosCreados++; // Actualizamos la variable de clase cada vez que se cree un usuario
-        this.identificador = usuariosCreados; // Asignamos al identficador el valor de usuariosCreados que se actuliza automaticamente al crear un propietario
+        identificador = usuariosCreados; // Asignamos al identficador el valor de usuariosCreados que se actuliza automaticamente al crear un propietario
         this.nombre = nombre;
         this.email = email;
         this.clave = clave;
