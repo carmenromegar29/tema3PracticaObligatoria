@@ -1,12 +1,22 @@
 import Modelos.Propietario;
+import Modelos.Reserva;
+import Modelos.Usuario;
 import Modelos.Vivienda;
 import jdk.jshell.execution.Util;
 
 void main() {
 
     Propietario propietario1 = new Propietario("carmen", "carmen23", "1234", "640343232");
+    Usuario usuario1 = new Usuario("Joaquin", "Joak10", "4321", "654909679");
+    Vivienda vivienda1 = new Vivienda("Esparteria", "Jaen", "Calle Capitan Oviedo", 2, 70);
 
     IO.println(Vivienda.getViviendasCreadas());
+
+    LocalDate fechaEntrada = LocalDate.now();
+
+    Reserva reserva1 = new Reserva(30, fechaEntrada, 2, usuario1, vivienda1 );
+
+    IO.println(reserva1.pintarReserva());
 
     int opcionMenu;
 
