@@ -13,8 +13,8 @@ public class Vivienda {
     private int numeroMaxHuespedes;
     private double precioNoche;
     private boolean estaDisponible;
-    private int reserva1; //Luego cambiar el tipo de dato a Reserva
-    private int reserva2; //Luego cambiar el tipo de dato a Reserva
+    private Reserva reserva1;
+    private Reserva reserva2;
 
 
     // CONSTRUCTOR Preguntar si dejamos que se cree una vivienda con un nombre/nombre no valido y posible solucion
