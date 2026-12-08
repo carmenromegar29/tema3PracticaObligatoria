@@ -10,11 +10,11 @@ public class Propietario {
     private String nombre;
     private String email;
     private String clave;
-    private int telefono;
+    private String telefono;
     private Vivienda vivienda;
 
     // CONSTRUCTOR
-    public Propietario(String nombre, String email, String clave, int telefono) {
+    public Propietario(String nombre, String email, String clave, String telefono) {
         propietariosCreados++; // Actualizamos la variable de clase cada vez que se cree un propietario
         identificador = propietariosCreados; // Asignamos el identficador el valor de viviendasCreadas que se actuliza automaticamente al crear un propietario
         this.nombre = nombre;
@@ -64,11 +64,11 @@ public class Propietario {
         this.clave = clave;
     }
 
-    public int getTelefono() {
+    public String getTelefono() {
         return telefono;
     }
 
-    public void setTelefono(int telefono) {
+    public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
 
@@ -88,4 +88,129 @@ public class Propietario {
 
         return vivienda.pintaViviendaPropietario();
     }
+
+    // Metodo que permite al propietario dar de alta una vivienda
+    public boolean crearVivienda(String nombre, String localidad, String direccion, int numeroMaxHuespedes, double precioNoche) {
+        if (vivienda != null) return false;
+
+        vivienda = new Vivienda(nombre, localidad, direccion, numeroMaxHuespedes, precioNoche);
+        return true;
+    }
+
+//    // Metodo que permite editar todos los datos de una vivienda
+//    public boolean editarVivienda() {
+//
+//    }
+
+    // Metodo para cambiar el nombre a una vivienda
+    public boolean cambiarNombreVivienda(String nuevoNombreVivienda) {
+        if (vivienda == null) return false;
+
+        vivienda.cambiarNombre(nuevoNombreVivienda);
+        return true;
+    }
+
+    // Metodo para cambiar la localidad a una vivienda
+    public boolean cambiarLocalidadVivienda(String nuevaLocalidadVivienda) {
+        if (vivienda == null) return false;
+
+        vivienda.cambiarLocalidad(nuevaLocalidadVivienda);
+        return true;
+    }
+
+    // Metodo para cambiar la direccion a una vivienda
+    public boolean cambiarDireccionVivienda(String nuevaDireccionVivienda) {
+        if (vivienda == null) return false;
+
+        vivienda.cambiarDireccion(nuevaDireccionVivienda);
+        return true;
+    }
+
+    // Metodo para cambiar el numero maximo de huespedes a una vivienda
+    public boolean cambiarNumMaxHuespedesVivienda(int nuevoNumMaxHuspedesVivienda) {
+        if (vivienda == null) return false;
+
+        vivienda.cambiarNumMaxHuespedes(nuevoNumMaxHuspedesVivienda);
+        return true;
+    }
+
+    // Metodo para cambiar el precio por noche a una vivienda
+    public boolean cambiarPrecioNocheVivienda(double nuevoPrecioNocheVivienda) {
+        if (vivienda == null) return false;
+
+        vivienda.cambiarPrecioNoche(nuevoPrecioNocheVivienda);
+        return true;
+    }
+
+    // todo metodo verReservas
+    // todo metodo disponibilidad
+    // todo metodo noDisponibilidad
+    // todo metodo establecerPeriodoNoDisponible
+
+    // Metodo para cambiar el nombre a un propietario
+    public boolean cambiarNombre(String nuevoNombrePropietario) {
+        if (nombre == null) return false;
+        if (nuevoNombrePropietario.trim().isEmpty()) return false;
+
+        nombre = nuevoNombrePropietario;
+        return true;
+    }
+
+    // Metodo para cambiar el email a un propietario
+    public boolean cambiarEmail(String nuevoEmailPropietario) {
+        if (email == null) return false;
+        if (nuevoEmailPropietario.trim().isEmpty()) return false;
+
+        email = nuevoEmailPropietario;
+        return true;
+    }
+
+    // Metodo para cambiar la clave a un propietario
+    public boolean cambiarClave(String nuevaClavePropietario) {
+        if (clave == null) return false;
+        if (nuevaClavePropietario.trim().isEmpty()) return false;
+
+        clave = nuevaClavePropietario;
+        return true;
+    }
+
+    // Metodo para cambiar el telefono a un propietario
+    public boolean cambiarTelefono(String nuevoTelefonoPropietario) {
+        if (telefono == null) return false;
+        if (telefono.length() < 9) return false;
+
+        telefono = nuevoTelefonoPropietario;
+        return true;
+    }
+
+    public String pintaPropietario() {
+        return """
+                           ✧ ･ ♡ ･ ✧         ✧ ･ ♡ ･ ✧
+                         ☆           ･     ･           ☆
+                         ･              ♡              ･
+                          ✧           ∧,,,∧           ✧
+                           ･        ( • · • )        ･
+                            ♡        /   づ♡        ♡
+                              ✧                   ✧
+                                ･ ♡           ♡ ･
+                                      ･ ☆ ･
+            +-------------------------------------------------------+
+            |              ♡  PERFIL DE PROPIETARIO  ♡              |
+            +------------------+------------------------------------+
+            | Nombre           | %-34.34s |
+            | Identificador    | %-34d |
+            | Email            | %-34.34s |
+            | Teléfono         | %-34.34s |
+            +------------------+------------------------------------+
+            """.formatted(
+                nombre,
+                identificador,
+                email,
+                telefono
+        );
+    }
+
+
+
+
 }

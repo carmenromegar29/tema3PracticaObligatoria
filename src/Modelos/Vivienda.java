@@ -30,7 +30,6 @@ public class Vivienda {
     }
 
     // GETTERS & SETTERS
-
     public static int getViviendasCreadas() {
         return viviendasCreadas;
     }
@@ -103,6 +102,25 @@ public class Vivienda {
     // Metodo que comprueba la disponibilidad de una vivienda. Se implementara mas adelante
     // todo public boolean comprobarDisponibilidad();
 
+//    // Metodo para editar todos los datos de una vivienda a la ves
+//    protected boolean editarVivienda(String nuevoNombre, String nuevaLocalidad, String nuevaDireccion, int nuevoNumMaxHuespedes,
+//                                     double nuevoPrecioNoche) {
+//
+//        if (nuevoNombre.trim().isEmpty()) return false; // Comprobamos que el nombre no esté vacío
+//        if (nuevaLocalidad.trim().isEmpty()) return false; // Comprobamos que la localidad no esté vacía
+//        if (nuevaDireccion.trim().isEmpty()) return false; // Comprobamos que la direccion no esté vacía
+//        if (nuevoNumMaxHuespedes <= 0) return false; // Comprobamos que el numero maximo de huéspedes sea mayor que 0
+//        if (nuevoPrecioNoche <= 0) return false; // Comprobamos que el precio por noche sea mayor que 0
+//
+//        nombre = nuevoNombre;
+//        localidad = nuevaLocalidad;
+//        direccion = nuevaDireccion;
+//        numeroMaxHuespedes = nuevoNumMaxHuespedes;
+//        precioNoche = nuevoPrecioNoche;
+//        return true;
+//
+//    }
+
 
     // Metodo para cambiar el nombre a una vivienda
     protected boolean cambiarNombre(String nuevoNombre) {
@@ -145,73 +163,70 @@ public class Vivienda {
     }
 
     // Metodo pinta vivienda para el usuario (aún quedan añadir algunas funcionalidades)
-    public String pintaViviendaUsuario() {
-
-        return """
-  
-                                               /\\\\
-                                              /  \\\\
-                                             /    \\\\
-                                            /      \\\\
-                                           /        \\\\
-                                          /__________\\\\
-                                           |  _  _  |
-                                           | |_||_| |
-                                           |   __   |
-                                           |__|  |__|
-                            +-------------------------------------------------------+
-                            | %-53.53s |
-                            +------------------+------------------------------------+
-                            | Localidad        | %-34.34s |
-                            | Dirección        | %-34.34s |
-                            | Máx. huéspedes   | %-34d |
-                            | Precio por noche | %-34s |
-                            | Disponible       | %-34.34s |
-                            +------------------+------------------------------------+
-                            """.formatted(
-                            nombre.toUpperCase(),
-                            localidad,
-                            direccion,
-                            numeroMaxHuespedes,
-                            String.format("%.2f €", precioNoche),
-                            estaDisponible ? "Sí" : "No"
-        );
-    }
-
-    // Metodo pinta vivienda para el propietario (aún quedan añadir algunas funcionalidades)
-    public String pintaViviendaPropietario() {
-
-        return """
-  
-                                               /\\\\
-                                              /  \\\\
-                                             /    \\\\
-                                            /      \\\\
-                                           /        \\\\
-                                          /__________\\\\
-                                           |  _  _  |
-                                           | |_||_| |
-                                           |   __   |
-                                           |__|  |__|
-                            +-------------------------------------------------------+
-                            | %-53.53s |
-                            +------------------+------------------------------------+
-                            | Identificador    | %-34.34s |
-                            | Localidad        | %-34.34s |
-                            | Dirección        | %-34.34s |
-                            | Máx. huéspedes   | %-34d |
-                            | Precio por noche | %-34s |
-                            | Disponible       | %-34.34s |
-                            +------------------+------------------------------------+
-                            """.formatted(
-                identificador,
+    public void pintaViviendaUsuario() {
+        System.out.print("""
+                               /\\
+                              /  \\
+                             /    \\
+                            /      \\
+                           /        \\
+                          /__________\\
+                           |  _  _  |
+                           | |_||_| |
+                           |   __   |
+                           |__|  |__|
+            +-------------------------------------------------------+
+            | %-53.53s |
+            +------------------+------------------------------------+
+            | Localidad        | %-34.34s |
+            | Dirección        | %-34.34s |
+            | Máx. huéspedes   | %-34d |
+            | Precio por noche | %-34s |
+            | Disponible       | %-34.34s |
+            +------------------+------------------------------------+
+            """.formatted(
                 nombre.toUpperCase(),
                 localidad,
                 direccion,
                 numeroMaxHuespedes,
                 String.format("%.2f €", precioNoche),
                 estaDisponible ? "Sí" : "No"
-        );
+        ));
+    }
+
+    // Metodo pinta vivienda para el propietario (aún quedan añadir algunas funcionalidades)
+    public String pintaViviendaPropietario() {
+        System.out.print("""
+                               /\\
+                              /  \\
+                             /    \\
+                            /      \\
+                           /        \\
+                          /__________\\
+                           |  _  _  |
+                           | |_||_| |
+                           |   __   |
+                           |__|  |__|
+            +-------------------------------------------------------+
+            | %-53.53s |
+            +------------------+------------------------------------+
+            | Identificador    | %-34d |
+            | Localidad        | %-34.34s |
+            | Dirección        | %-34.34s |
+            | Máx. huéspedes   | %-34d |
+            | Precio por noche | %-34s |
+            | Disponible       | %-34.34s |
+            +------------------+------------------------------------+
+            """.formatted(
+                nombre.toUpperCase(),
+                identificador,
+                localidad,
+                direccion,
+                numeroMaxHuespedes,
+                String.format("%.2f €", precioNoche),
+                estaDisponible ? "Sí" : "No"
+        ));
+        return null;
     }
 
 
