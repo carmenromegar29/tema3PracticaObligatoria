@@ -1,0 +1,145 @@
+package Modelos;
+
+public class Usuario {
+
+    // ATRIBUTOS DE CLASE
+    private static int usuariosCreados = 0;
+
+    // ATRIBUTOS DE INSTANCIA
+    private int identificador;
+    private String nombre;
+    private String email;
+    private String clave;
+    private String telefono;
+    // todo private Reserva reserva1;
+    // todo private Reserva reserva2;
+
+    // CONSTRUCTOR
+    public Usuario(int identificador, String nombre, String email, String clave, String telefono) {
+        usuariosCreados++; // Actualizamos la variable de clase cada vez que se cree un usuario
+        this.identificador = usuariosCreados; // Asignamos al identficador el valor de usuariosCreados que se actuliza automaticamente al crear un propietario
+        this.nombre = nombre;
+        this.email = email;
+        this.clave = clave;
+        this.telefono = telefono;
+    }
+
+    // GETTERS && SETTERS
+    public static int getUsuariosCreados() {
+        return usuariosCreados;
+    }
+
+//    public static void setUsuariosCreados(int usuariosCreados) {
+//        Usuario.usuariosCreados = usuariosCreados;
+//    }
+
+    public int getIdentificador() {
+        return identificador;
+    }
+
+//    public void setIdentificador(int identificador) {
+//        this.identificador = identificador;
+//    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getClave() {
+        return clave;
+    }
+
+    public void setClave(String clave) {
+        this.clave = clave;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
+
+    // OTROS METODOS
+
+    // todo metodo verReservas;
+    // todo metodo crearReserva;
+    // todo metodo cancelarReserva;
+
+    // Metodo para cambiar el nombre a un propietario
+    public boolean cambiarNombre(String nuevoNombreUsuario) {
+        if (nombre == null) return false;
+        if (nuevoNombreUsuario.trim().isEmpty()) return false;
+
+        nombre = nuevoNombreUsuario;
+        return true;
+    }
+
+    // Metodo para cambiar el email a un propietario
+    public boolean cambiarEmail(String nuevoEmailUsuario) {
+        if (email == null) return false;
+        if (nuevoEmailUsuario.trim().isEmpty()) return false;
+
+        email = nuevoEmailUsuario;
+        return true;
+    }
+
+    // Metodo para cambiar la clave a un propietario
+    public boolean cambiarClave(String nuevaClaveUsuario) {
+        if (clave == null) return false;
+        if (nuevaClaveUsuario.trim().isEmpty()) return false;
+
+        clave = nuevaClaveUsuario;
+        return true;
+    }
+
+    // Metodo para cambiar el telefono a un propietario
+    public boolean cambiarTelefono(String nuevoTelefonoUsuario) {
+        if (telefono == null) return false;
+        if (telefono.length() < 9) return false;
+
+        telefono = nuevoTelefonoUsuario;
+        return true;
+    }
+
+    public String pintaPropietario() {
+        return """
+                           ✧ ･ ♡ ･ ✧         ✧ ･ ♡ ･ ✧
+                         ☆           ･     ･           ☆
+                         ･              ♡              ･
+                          ✧           ∧,,,∧           ✧
+                           ･        ( • · • )         ･
+                            ♡        /   づ♡        ♡
+                              ✧                   ✧
+                                ･ ♡           ♡ ･
+                                      ･ ☆ ･
+            +-------------------------------------------------------+
+            |                ♡  PERFIL DE USUARIO  ♡                |
+            +------------------+------------------------------------+
+            | Nombre           | %-34.34s |
+            | Identificador    | %-34d |
+            | Email            | %-34.34s |
+            | Teléfono         | %-34.34s |
+            +------------------+------------------------------------+
+            """.formatted(
+                nombre,
+                identificador,
+                email,
+                telefono
+        );
+    }
+
+}

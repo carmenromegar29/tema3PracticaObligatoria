@@ -16,7 +16,7 @@ public class Propietario {
     // CONSTRUCTOR
     public Propietario(String nombre, String email, String clave, String telefono) {
         propietariosCreados++; // Actualizamos la variable de clase cada vez que se cree un propietario
-        identificador = propietariosCreados; // Asignamos el identficador el valor de viviendasCreadas que se actuliza automaticamente al crear un propietario
+        identificador = propietariosCreados; // Asignamos al identficador el valor de propietariosCreados que se actuliza automaticamente al crear un propietario
         this.nombre = nombre;
         this.email = email;
         this.clave = clave;
@@ -189,7 +189,7 @@ public class Propietario {
                          ☆           ･     ･           ☆
                          ･              ♡              ･
                           ✧           ∧,,,∧           ✧
-                           ･        ( • · • )        ･
+                           ･        ( • · • )         ･
                             ♡        /   づ♡        ♡
                               ✧                   ✧
                                 ･ ♡           ♡ ･
