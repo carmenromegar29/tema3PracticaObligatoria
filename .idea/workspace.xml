@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2b5220f5-1ccb-4f7d-ac96-267477841343" name="Changes" comment="Añadida la clase Propietario (solo atributos)">
-      <change beforePath="$PROJECT_DIR$/src/MainPruebas.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MainPruebas.java" afterDir="false" />
+    <list default="true" id="2b5220f5-1ccb-4f7d-ac96-267477841343" name="Changes" comment="Untracked files">
+      <change afterPath="$PROJECT_DIR$/src/Modelos/Usuario.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Modelos/Propietario.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Modelos/Propietario.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Modelos/Vivienda.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Modelos/Vivienda.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,7 +38,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/carmenromegar29/tema3PracticaObligatoria.git&quot;,
-    &quot;accountId&quot;: &quot;4e73317c-03d7-4c04-8b1f-900222ab9ee2&quot;
+    &quot;accountId&quot;: &quot;aecb8d8c-4c10-4573-96ea-5cb1aee17bc0&quot;
   }
 }</component>
   <component name="ProjectColorInfo">{
