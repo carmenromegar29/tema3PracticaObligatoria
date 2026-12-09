@@ -12,7 +12,6 @@ public class Vivienda {
     private String direccion; // Preguntar a Carlos si pongo solo un String, o lo pongo como calle y numero
     private int numeroMaxHuespedes;
     private double precioNoche;
-    private boolean estaDisponible;
     private Reserva reserva1;
     private Reserva reserva2;
 
@@ -26,106 +25,85 @@ public class Vivienda {
         this.direccion = direccion;
         this.numeroMaxHuespedes = numeroMaxHuespedes;
         this.precioNoche = precioNoche;
-        estaDisponible = true;
     }
 
     // GETTERS & SETTERS
     public static int getViviendasCreadas() {
         return viviendasCreadas;
     }
-
 //    public static void setViviendasCreadas(int viviendasCreadas) { Habria que quitarlo?
 //        Vivienda.viviendasCreadas = viviendasCreadas;
 //    }
-
     public int getIdentificador() {
         return identificador;
     }
-
     public void setIdentificador(int identificador) {
         this.identificador = identificador;
     }
-
     public String getNombre() {
         return nombre;
     }
-
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
-
     public String getLocalidad() {
         return localidad;
     }
-
     public void setLocalidad(String localidad) {
         this.localidad = localidad;
     }
-
     public String getDireccion() {
         return direccion;
     }
-
     public void setDireccion(String direccion) {
         this.direccion = direccion;
     }
-
     public int getNumeroMaxHuespedes() {
         return numeroMaxHuespedes;
     }
-
     public void setNumeroMaxHuespedes(int numeroMaxHuespedes) {
         this.numeroMaxHuespedes = numeroMaxHuespedes;
     }
-
     public double getPrecioNoche() {
         return precioNoche;
     }
-
     public void setPrecioNoche(double precioNoche) {
         this.precioNoche = precioNoche;
     }
-
-    public boolean isEstaDisponible() {
-        return estaDisponible;
+    public Reserva getReserva1() {
+        return reserva1;
     }
-
-    public void setEstaDisponible(boolean estaDisponible) {
-        this.estaDisponible = estaDisponible;
+    public void setReserva1(Reserva reserva1) {
+        this.reserva1 = reserva1;
     }
-
+    public Reserva getReserva2() {
+        return reserva2;
+    }
+    public void setReserva2(Reserva reserva2) {
+        this.reserva2 = reserva2;
+    }
     // OTROS METODOS
 
     // Metodo que sirve para ver las reservas de una vivienda
     // todo public String verReservas();
 
-    // Metodo que comprueba la disponibilidad de una vivienda. Se implementara mas adelante
-    // todo public boolean comprobarDisponibilidad();
+    // Metodo que comprueba la disponibilidad de una vivienda.
+    public boolean comprobarDisponibilidad(Reserva reserva) {
+        if (reserva1 != null && reserva2 != null) return false;
+        if (reserva1 != null && reserva1.seSolapaCon(reserva)) return false;
+        if (reserva2 != null && reserva2.seSolapaCon(reserva)) return false;
+        return true;
+    }
 
-//    // Metodo para editar todos los datos de una vivienda a la ves
-//    protected boolean editarVivienda(String nuevoNombre, String nuevaLocalidad, String nuevaDireccion, int nuevoNumMaxHuespedes,
-//                                     double nuevoPrecioNoche) {
-//
-//        if (nuevoNombre.trim().isEmpty()) return false; // Comprobamos que el nombre no esté vacío
-//        if (nuevaLocalidad.trim().isEmpty()) return false; // Comprobamos que la localidad no esté vacía
-//        if (nuevaDireccion.trim().isEmpty()) return false; // Comprobamos que la direccion no esté vacía
-//        if (nuevoNumMaxHuespedes <= 0) return false; // Comprobamos que el numero maximo de huéspedes sea mayor que 0
-//        if (nuevoPrecioNoche <= 0) return false; // Comprobamos que el precio por noche sea mayor que 0
-//
-//        nombre = nuevoNombre;
-//        localidad = nuevaLocalidad;
-//        direccion = nuevaDireccion;
-//        numeroMaxHuespedes = nuevoNumMaxHuespedes;
-//        precioNoche = nuevoPrecioNoche;
-//        return true;
-//
-//    }
-
+    // Metodo que comprueba la capacidad de huéspedes de una vivienda.
+    public boolean comprobarHuespedes(Reserva reserva) {
+        if (numeroMaxHuespedes < reserva.getNumHuespedes()) return false;
+        return true;
+    }
 
     // Metodo para cambiar el nombre a una vivienda
     protected boolean cambiarNombre(String nuevoNombre) {
         if (nuevoNombre.trim().isEmpty()) return false; // Comprobamos que el nombre no esté vacío
-
         nombre = nuevoNombre;
         return true;
     }
@@ -133,7 +111,6 @@ public class Vivienda {
     // Metodo para cambiar la localidad a una vivienda
     protected boolean cambiarLocalidad(String nuevaLocalidad) {
         if (nuevaLocalidad.trim().isEmpty()) return false; // Comprobamos que la localidad no esté vacía
-
         localidad = nuevaLocalidad;
         return true;
     }
@@ -141,7 +118,6 @@ public class Vivienda {
     // Metodo para cambiar la direccion de una vivienda
     protected boolean cambiarDireccion(String nuevaDireccion) {
         if (nuevaDireccion.trim().isEmpty()) return false; // Comprobamos que la direccion no esté vacía
-
         direccion = nuevaDireccion;
         return true;
     }
@@ -149,7 +125,6 @@ public class Vivienda {
     // Metodo para cambiar el número máximo de huéspedes una vivienda
     protected boolean cambiarNumMaxHuespedes(int nuevoNumMaxHuespedes) {
         if (nuevoNumMaxHuespedes <= 0) return false; // Comprobamos que el numero maximo de huéspedes sea mayor que 0
-
         numeroMaxHuespedes = nuevoNumMaxHuespedes;
         return true;
     }
@@ -157,7 +132,6 @@ public class Vivienda {
     // Metodo para cambiar el precio por noche de una vivienda
     protected boolean cambiarPrecioNoche (double nuevoPrecioNoche) {
         if (nuevoPrecioNoche <= 0) return false; // Comprobamos que el precio por noche sea mayor que 0
-
         precioNoche = nuevoPrecioNoche;
         return true;
     }
@@ -189,8 +163,7 @@ public class Vivienda {
                 localidad,
                 direccion,
                 numeroMaxHuespedes,
-                String.format("%.2f €", precioNoche),
-                estaDisponible ? "Sí" : "No"
+                String.format("%.2f €", precioNoche)
         ));
     }
 
@@ -223,9 +196,7 @@ public class Vivienda {
                 localidad,
                 direccion,
                 numeroMaxHuespedes,
-                String.format("%.2f €", precioNoche),
-                estaDisponible ? "Sí" : "No"
-        ));
+                String.format("%.2f €", precioNoche)));
         return null;
     }
 
@@ -239,7 +210,6 @@ public class Vivienda {
                 ", direccion='" + direccion + '\'' +
                 ", numeroMaxHuespedes=" + numeroMaxHuespedes +
                 ", precioNoche=" + precioNoche +
-                ", estaDisponible=" + estaDisponible +
                 '}';
     }
 
