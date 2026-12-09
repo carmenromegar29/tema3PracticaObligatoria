@@ -5,13 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2b5220f5-1ccb-4f7d-ac96-267477841343" name="Changes" comment="Untracked files">
-      <change afterPath="$PROJECT_DIR$/src/Menus/Menus.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/Utils/Utils.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/tema3PracticaObligatoria/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/tema3PracticaObligatoria/Main.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/tema3PracticaObligatoria/Modelos/Vivienda.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/tema3PracticaObligatoria/Modelos/Vivienda.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Modelos/Vivienda.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Modelos/Vivienda.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/tema3PracticaObligatoria/Menus/Menus.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/tema3PracticaObligatoria/Menus/Menus.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Menus/MenuUsuario.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Models/Reserva.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Models/Usuario.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,7 +27,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="carmen" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -63,7 +62,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "carmen",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
