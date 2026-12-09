@@ -11,8 +11,8 @@ public class Usuario {
     private String email;
     private String clave;
     private String telefono;
-    // todo private Reserva reserva1;
-    // todo private Reserva reserva2;
+    private Reserva reserva1;
+    private Reserva reserva2;
 
     // CONSTRUCTOR
     public Usuario(String nombre, String email, String clave, String telefono) {

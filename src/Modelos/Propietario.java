@@ -1,5 +1,7 @@
 package Modelos;
 
+import java.time.LocalDate;
+
 public class Propietario {
 
     // ATRIBUTOS DE CLASE
@@ -76,9 +78,9 @@ public class Propietario {
         return vivienda;
     }
 
-//    public void setVivienda(Vivienda vivienda) {
-//        this.vivienda = vivienda;
-//    } Este debería dejarlo?
+    public void setVivienda(Vivienda vivienda) {
+        this.vivienda = vivienda;
+    }
 
     // OTROS METODOS
 
@@ -183,6 +185,25 @@ public class Propietario {
         return true;
     }
 
+    // Método que valida si el email que se le pasa como parámetro ya lo usa un propietario.
+    public boolean usaEmail(String email) {
+        return email.equalsIgnoreCase(this.email);
+    }
+
+    // Método que establece un periodo de no disponibilidad en la vivienda del propietario.
+    public boolean establecerPeriodoNoDisponibilidad(int numNoches, LocalDate fechaEntrada) {
+        if (vivienda.getReserva1() != null && vivienda.getReserva2() != null) return false;
+        Reserva reservaPeriodoNoDisponibilidad = new Reserva(numNoches, fechaEntrada);
+        if (vivienda.getReserva1() == null && !vivienda.getReserva2().seSolapaCon(reservaPeriodoNoDisponibilidad)) {
+            vivienda.setReserva1(reservaPeriodoNoDisponibilidad);
+            return true;
+        } else if (vivienda.getReserva2() == null && !vivienda.getReserva1().seSolapaCon(reservaPeriodoNoDisponibilidad)) {
+            vivienda.setReserva2(reservaPeriodoNoDisponibilidad);
+            return true;
+        }
+        return false;
+    }
+
     public String pintaPropietario() {
         return """
                            ✧ ･ ♡ ･ ✧         ✧ ･ ♡ ･ ✧
@@ -210,10 +231,7 @@ public class Propietario {
         );
     }
 
-    // Método que valida si el email que se le pasa como parámetro ya lo usa un propietario.
-    public boolean usaEmail(String email) {
-        return email.equalsIgnoreCase(this.email);
-    }
+
 
 
 

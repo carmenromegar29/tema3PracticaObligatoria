@@ -7,7 +7,7 @@ void main() {
 
     // DECLARACION DE VARIABLES
     int opcionMenuPrincipal = 0;
-    boolean apagarPrograma = false, emailLibre = false;
+    boolean apagarPrograma = false, emailLibre = false, logeado = false;
     Usuario usuario1 = null, usuario2 = null, usuarioLogeado = null;
     Propietario propietario1 = null, propietario2 = null, propietarioLogeado = null;
     int tipoRegistro;
@@ -24,6 +24,14 @@ void main() {
 
         switch (opcionMenuPrincipal) {
             case 1: // Inicio de sesión
+                do {
+                    logeado = false;
+                    emailTeclado = IO.readln("Introduce tu email o 'salir': ");
+                    if (!emailTeclado.equalsIgnoreCase("salir")) {
+
+                    }
+
+                } while (!emailTeclado.equalsIgnoreCase("salir") && !logeado);
                 break;
 
             case 2: // Registro
@@ -43,7 +51,7 @@ void main() {
 
                             } else if (tipoRegistro == 1 || tipoRegistro == 2) {
                                 do { // Pedimos el email a registrar por teclado.
-                                    emailTeclado = IO.readln("Introduce tu email: ");
+                                    emailTeclado = IO.readln("Introduce tu email o 'salir': ");
                                     emailLibre = false;
                                     // Validamos que ese email no esté ya registrado.
                                     if (usuario1 != null && usuario1.usaEmail(emailTeclado)) {

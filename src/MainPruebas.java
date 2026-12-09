@@ -14,7 +14,7 @@ void main() {
 
     LocalDate fechaEntrada = LocalDate.now();
 
-    Reserva reserva1 = new Reserva(30, fechaEntrada, 2, usuario1, vivienda1 );
+    Reserva reserva1 = new Reserva(30, fechaEntrada, 2);
 
     IO.println(reserva1.pintarReserva());
 
