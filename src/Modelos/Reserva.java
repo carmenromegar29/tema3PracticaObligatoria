@@ -17,13 +17,10 @@ public class Reserva {
     private LocalDate fechaSalida;
     private int numHuespedes;
     private double precioTotal;
-    private Usuario usuario;
-    private Vivienda vivienda;
-    // todo no se si hay que poner el atributo de no disponibilidad
 
 
-    // CONSTRUCTOR
-    public Reserva(int noches, LocalDate fechaEntrada, int numHuespedes, Usuario usuario, Vivienda vivienda) {
+    // CONSTRUCTOR PRINCIPAL
+    public Reserva(int noches, LocalDate fechaEntrada, int numHuespedes) {
         reservasCreadas++; // Actualizamos la variable de clase cada vez que se cree una reserva
         identificador = reservasCreadas; // Asignamos al identficador el valor de reservasCreadas que se actuliza automaticamente al crear una reserva
         this.noches = noches;
@@ -31,9 +28,17 @@ public class Reserva {
         this.fechaEntrada = fechaEntrada;
         fechaSalida = fechaEntrada.plusDays(noches);
         this.numHuespedes = numHuespedes;
-        precioTotal = vivienda.getPrecioNoche() * noches;
-        this.usuario = usuario;
-        this.vivienda = vivienda;
+    }
+
+    // CONSTRUCTOR PERIODO DE NO DISPONIBILIDAD
+    public Reserva(int noches, LocalDate fechaEntrada) {
+        reservasCreadas++; // Actualizamos la variable de clase cada vez que se cree una reserva
+        identificador = reservasCreadas; // Asignamos al identficador el valor de reservasCreadas que se actuliza automaticamente al crear una reserva
+        this.noches = noches;
+        fechaReserva = LocalDate.now();
+        this.fechaEntrada = fechaEntrada;
+        fechaSalida = fechaEntrada.plusDays(noches);
+        precioTotal = 0;
     }
 
     // GETTERS & SETTERS
@@ -101,23 +106,12 @@ public class Reserva {
         this.precioTotal = precioTotal;
     }
 
-    public Usuario getUsuario() {
-        return usuario;
-    }
-
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
-    }
-
-    public Vivienda getVivienda() {
-        return vivienda;
-    }
-
-    public void setVivienda(Vivienda vivienda) {
-        this.vivienda = vivienda;
-    }
-
     // OTROS METODOS
+
+    // Método que comprueba si 2 reservas se solapan en el tiempo.
+    public boolean seSolapaCon(Reserva reserva) {
+        return !fechaEntrada.isAfter(reserva.getFechaSalida()) && !fechaSalida.isBefore(reserva.getFechaEntrada());
+    }
 
     // Metodo que pinta la reserva
 
@@ -150,12 +144,10 @@ public class Reserva {
         """.formatted(
                 identificador,
                 fechaReserva,
-                vivienda.getNombre(),
                 fechaEntrada,
                 fechaSalida,
                 noches,
                 numHuespedes,
-                usuario.getNombre(),
                 precioTotal
         );
     }
