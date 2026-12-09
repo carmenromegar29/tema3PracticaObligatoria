@@ -210,6 +210,11 @@ public class Propietario {
         );
     }
 
+    // Método que valida si el email que se le pasa como parámetro ya lo usa un propietario.
+    public boolean usaEmail(String email) {
+        return email.equalsIgnoreCase(this.email);
+    }
+
 
 
 
