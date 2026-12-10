@@ -5,35 +5,19 @@ public class Menus {
     public static String mostrarMenuPrincipal() {
         return """
                         ╔══════════════════════════════════════════════╗
-                        ║                                              ║
-                        ║                  H O M I                     ║
-                        ║           Tu hogar, estés donde estés        ║
-                        ║                                              ║
-                        ║                    /\\\\                       ║
-                        ║                   /  \\\\                      ║
-                        ║                  /____\\\\                     ║
-                        ║                  | [] |                      ║
-                        ║                  | __ |    ♡                 ║
-                        ║                  ||  ||                      ║
-                        ║                 _|____|_                     ║
-                        ║                                              ║
-                        ╠══════════════════════════════════════════════╣
-                        ║                                              ║
-                        ║                MENÚ PRINCIPAL                ║
-                        ║                                              ║
-                        ║             [1]  Iniciar sesión              ║
-                        ║                                              ║
-                        ║             [2]  Registrarse                 ║
-                        ║                                              ║
-                        ╠══════════════════════════════════════════════╣
-                        ║                                              ║
-                        ║          Encuentra tu lugar especial         ║
-                        ║                                              ║
                         ║                   ♡ Homi ♡                   ║
-                        ║                                              ║
+                        ║          Encuentra tu lugar especial         ║
+                        ║                     /\\\\                      ║
+                        ║                    /  \\\\                     ║
+                        ║                   /____\\\\                    ║
+                        ║                   |    ||                    ║
+                        ║                  _|_[]_||_                   ║
+                        ╠══════════════════════════════════════════════╣
+                        ║  - + - + - + - MENÚ PRINCIPAL - + - + - + -  ║
+                        ║       [1] Iniciar sesión                     ║
+                        ║       [2] Registrarse como usuario           ║
+                        ║       [3] Registrarse como propietario       ║
                         ╚══════════════════════════════════════════════╝
-                
-                
                 """;
     }
 
