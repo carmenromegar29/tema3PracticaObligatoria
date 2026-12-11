@@ -29,60 +29,57 @@ public class Propietario {
     public static int getPropietariosCreados() {
         return propietariosCreados;
     }
-
-//    public static void setPropietariosCreados(int propietariosCreados) {
-//        Propietario.propietariosCreados = propietariosCreados;
-//    }
-
+    public static void setPropietariosCreados(int propietariosCreados) {
+        Propietario.propietariosCreados = propietariosCreados;
+    }
     public int getIdentificador() {
         return identificador;
     }
-
     public void setIdentificador(int identificador) {
         this.identificador = identificador;
     }
-
     public String getNombre() {
         return nombre;
     }
-
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
-
     public String getEmail() {
         return email;
     }
-
     public void setEmail(String email) {
         this.email = email;
     }
-
     public String getClave() {
         return clave;
     }
-
     public void setClave(String clave) {
         this.clave = clave;
     }
-
     public String getTelefono() {
         return telefono;
     }
-
     public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
-
     public Vivienda getVivienda() {
         return vivienda;
     }
-
     public void setVivienda(Vivienda vivienda) {
         this.vivienda = vivienda;
     }
 
-    // OTROS METODOS
+    // OTROS MÉTODOS
+
+    // Metodo para validar si el email y contraseña introducidas son las de un propietario.
+    public boolean validarAcceso(String email, String clave) {
+        return email.equalsIgnoreCase(this.email) && clave.equals(this.clave);
+    }
+
+    // Metodo que valida si el email que se le pasa como parámetro ya lo usa un propietario.
+    public boolean usaEmail(String email) {
+        return email.equalsIgnoreCase(this.email);
+    }
 
     // Metodo que muestra la vivienda del propietario
     public String verVivienda() {
@@ -128,7 +125,7 @@ public class Propietario {
         return true;
     }
 
-    // Metodo para cambiar el numero maximo de huespedes a una vivienda
+    // Metodo para cambiar el número máximo de huéspedes a una vivienda
     public boolean cambiarNumMaxHuespedesVivienda(int nuevoNumMaxHuspedesVivienda) {
         if (vivienda == null) return false;
 
@@ -185,12 +182,7 @@ public class Propietario {
         return true;
     }
 
-    // Método que valida si el email que se le pasa como parámetro ya lo usa un propietario.
-    public boolean usaEmail(String email) {
-        return email.equalsIgnoreCase(this.email);
-    }
-
-    // Método que establece un periodo de no disponibilidad en la vivienda del propietario.
+    // Metodo que establece un periodo de no disponibilidad en la vivienda del propietario.
     public boolean establecerPeriodoNoDisponibilidad(int numNoches, LocalDate fechaEntrada) {
         if (vivienda.getReserva1() != null && vivienda.getReserva2() != null) return false;
         Reserva reservaPeriodoNoDisponibilidad = new Reserva(numNoches, fechaEntrada);
