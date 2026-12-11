@@ -28,56 +28,67 @@ public class Usuario {
     public static int getUsuariosCreados() {
         return usuariosCreados;
     }
-
-//    public static void setUsuariosCreados(int usuariosCreados) {
-//        Usuario.usuariosCreados = usuariosCreados;
-//    }
-
+    public static void setUsuariosCreados(int usuariosCreados) {
+        Usuario.usuariosCreados = usuariosCreados;
+    }
     public int getIdentificador() {
         return identificador;
     }
-
-//    public void setIdentificador(int identificador) {
-//        this.identificador = identificador;
-//    }
-
+    public void setIdentificador(int identificador) {
+        this.identificador = identificador;
+    }
     public String getNombre() {
         return nombre;
     }
-
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
-
     public String getEmail() {
         return email;
     }
-
     public void setEmail(String email) {
         this.email = email;
     }
-
     public String getClave() {
         return clave;
     }
-
     public void setClave(String clave) {
         this.clave = clave;
     }
-
     public String getTelefono() {
         return telefono;
     }
-
     public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
+    public Reserva getReserva1() {
+        return reserva1;
+    }
+    public void setReserva1(Reserva reserva1) {
+        this.reserva1 = reserva1;
+    }
+    public Reserva getReserva2() {
+        return reserva2;
+    }
+    public void setReserva2(Reserva reserva2) {
+        this.reserva2 = reserva2;
+    }
 
-    // OTROS METODOS
+    // OTROS MÉTODOS
 
     // todo metodo verReservas;
     // todo metodo crearReserva;
     // todo metodo cancelarReserva;
+
+    // Metodo para validar si el email y contraseña introducidas son las de un usuario.
+    public boolean validarAcceso(String email, String clave) {
+        return email.equalsIgnoreCase(this.email) && clave.equals(this.clave);
+    }
+
+    // Metodo que valida si el email que se le pasa como parámetro ya lo usa un usuario.
+    public boolean usaEmail(String email) {
+        return email.equalsIgnoreCase(this.email);
+    }
 
     // Metodo para cambiar el nombre a un propietario
     public boolean cambiarNombre(String nuevoNombreUsuario) {
@@ -142,9 +153,6 @@ public class Usuario {
         );
     }
 
-    // Método que valida si el email que se le pasa como parámetro ya lo usa un usuario.
-    public boolean usaEmail(String email) {
-        return email.equalsIgnoreCase(this.email);
-    }
+
 
 }

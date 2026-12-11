@@ -4,38 +4,67 @@ public class Menus {
 
     public static String mostrarMenuPrincipal() {
         return """
+                                          ♡ Homi ♡
+                                  Encuentra tu lugar especial
+                
+                                             /\\\\
+                                            /  \\\\
+                                           /____\\\\
+                                           |    ||
+                                          _|_[]_||_
                         ╔══════════════════════════════════════════════╗
-                        ║                   ♡ Homi ♡                   ║
-                        ║          Encuentra tu lugar especial         ║
-                        ║                     /\\\\                      ║
-                        ║                    /  \\\\                     ║
-                        ║                   /____\\\\                    ║
-                        ║                   |    ||                    ║
-                        ║                  _|_[]_||_                   ║
-                        ╠══════════════════════════════════════════════╣
                         ║  - + - + - + - MENÚ PRINCIPAL - + - + - + -  ║
-                        ║       [1] Iniciar sesión                     ║
-                        ║       [2] Registrarse como usuario           ║
-                        ║       [3] Registrarse como propietario       ║
+                        ║  [1] Iniciar sesión                          ║
+                        ║  [2] Registrarse como usuario                ║
+                        ║  [3] Registrarse como propietario            ║
                         ╚══════════════════════════════════════════════╝
                 """;
     }
 
-    public static String menuSeleccionTipoRegistro() {
+    public static String mostrarMenuUsuario(String nombre) {
         return """
+                        ♡ ¡Bienvenid@ %s!
                         ╔══════════════════════════════════════════════╗
-                        ║                                              ║
-                        ║             TIPO DE REGISTRO                 ║
-                        ║                                              ║
-                        ║          ¿Qué tipo de cuenta deseas?         ║
-                        ║                                              ║
-                        ║               [1] Usuario                    ║
-                        ║                                              ║
-                        ║               [2] Propietario                ║
-                        ║                                              ║
-                        ║               [3] Salir                      ║
-                        ║                                              ║
+                        ║  - + - + - +   MENÚ DE USUARIO   + - + - + - ║
+                        ║  [1] Buscar un alojamiento                   ║
+                        ║  [2] Ver mis reservas                        ║
+                        ║  [3] Cancelar una reserva                    ║
+                        ║  [4] Ver mi perfil                           ║
+                        ║  [5] Modificar mi perfil                     ║
+                        ║  [6] Cerrar sessión                          ║
                         ╚══════════════════════════════════════════════╝
-                """;
+                """.formatted(nombre);
+    }
+
+    public static String mostrarMenuPropietario(String nombre) {
+        return """
+                        ♡ ¡Bienvenid@ %s!
+                        ╔══════════════════════════════════════════════╗
+                        ║  - + - + -   MENÚ DE PROPIETARIO   - + - + - ║
+                        ║  [1] Añadir mi vivienda                      ║
+                        ║  [2] Ver mi vivienda                         ║
+                        ║  [3] Editar mi vivienda                      ║
+                        ║  [4] Establecer un periodo de no             ║
+                        ║      disponibilidad para mi vivienda         ║
+                        ║  [5] Ver mi perfil                           ║
+                        ║  [6] Modificar mi perfil                     ║
+                        ║  [7] Cerrar sessión                          ║
+                        ╚══════════════════════════════════════════════╝
+                """.formatted(nombre);
+    }
+
+    public static String mostrarMenuAdministrador(String nombre) {
+        return """
+                        ♡ ¡Bienvenid@ %s!
+                        ╔══════════════════════════════════════════════╗
+                        ║  - + - + -  MENÚ DE ADMINISTRADOR  - + - + - ║
+                        ║  [1] Ver todas las viviendas en alquiler     ║
+                        ║  [2] Ver todos los usuarios del sistema      ║
+                        ║  [3] Ver todas las reservas de viviendas     ║
+                        ║  [4] Cancelar una reserva                    ║
+                        ║  [5] Cerrar sesión                           ║
+                        ║  [6] Apagar el programa                      ║
+                        ╚══════════════════════════════════════════════╝
+                """.formatted(nombre);
     }
 }
