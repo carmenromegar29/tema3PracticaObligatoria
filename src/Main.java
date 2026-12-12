@@ -8,19 +8,24 @@ import Utils.Utils;
 void main() {
 
     // DECLARACIÓN DE VARIABLES
-    int opcionMenuPrincipal = 0, tipoLogin, tipoRegistro, opcionUsuario = 0, opcionPropietario = 0, opcionAdmin = 0;
+    int opcionMenuPrincipal = 0, opcionEditarUsuario = 0, tipoLogin, tipoRegistro, opcionUsuario = 0, opcionPropietario = 0, opcionAdmin = 0;
     Usuario usuario1 = null, usuario2 = null, usuarioLogeado = null;
     Propietario propietario1 = null, propietario2 = null, propietarioLogeado = null;
     Vivienda viviendaActual = null;
     Reserva reservaActual = null;
-    String emailTeclado, nombreTeclado, claveTeclado1, claveTeclado2, telefonoTeclado;
+    String emailTeclado, nombreTeclado, claveTeclado1, claveTeclado2 = "", claveTecladoCambio, telefonoTeclado, confirmarCambio = "";
     final String EMAIL_ADMIN = "admin", CLAVE_ADMIN = "admin";
+    boolean cambioCompletado = false;
 
     // Damos la opción de arrancar con valores de prueba.
     String inicioDePrueba = IO.readln("¿Quieres arrancar el programa con valores de prueba? (s/n): ");
     if (inicioDePrueba.equalsIgnoreCase("s")) {
         usuario1 = new Usuario("Pepe", "pepe@gmail.com", "pass", "555121212");
         propietario1 = new Propietario("Lola", "lola@gmail.com", "pass", "555343434");
+        propietario1.crearVivienda("Piso en Granada", "Granada", "Calle Las Torres, 31", 5, 40);
+        Reserva reserva1 = new Reserva(4, LocalDate.now(), 3, usuario1, propietario1.getVivienda());
+        usuario1.setReserva1(reserva1);
+        propietario1.getVivienda().setReserva1(reserva1);
     }
 
     // Iniciamos el menú principal.
@@ -101,32 +106,260 @@ void main() {
                 IO.println(Menus.mostrarMenuUsuario(usuarioLogeado.getNombre()));
                 opcionUsuario = Integer.parseInt(IO.readln("Introduce la opción deseada: "));
 
+                Utils.limpiaPantalla();
+
                 switch (opcionUsuario) {
-                    case 1:
+                    case 1: // Buscar un alojamiento
+
                         break;
 
-                    case 2:
+                    case 2: // Ver mis reservas
+                        IO.println(usuarioLogeado.pintaReservas());
                         break;
 
-                    case 3:
+                    case 3: // Cancelar una reserva
                         break;
 
-                    case 4:
+                    case 4: // Ver mi perfil
+                        IO.println(usuarioLogeado.pintaUsuario());
                         break;
 
-                    case 5:
+                    case 5: // Modificar mi perfil
+
+                        do {
+
+                            IO.println(Menus.mostrarEditarUsuario()); // Pintamos el menu para elegir la opcion que quiere editar
+                            opcionEditarUsuario = Integer.parseInt(IO.readln("Introduce la opción deseada: "));
+
+                            Utils.limpiaPantalla();
+                            cambioCompletado = false;
+
+                             switch (opcionEditarUsuario) {
+                                case 1: // Cambiar nombre usuario
+                                    String nuevoNombreUsuario;
+                                    do {
+                                        nuevoNombreUsuario = IO.readln("Introduce el nuevo nombre o 'salir' para cancelar: ");
+                                        if (nuevoNombreUsuario.equalsIgnoreCase("salir")) cambioCompletado = true;
+                                        else {
+                                            String nombreAnterior = usuarioLogeado.getNombre();
+
+                                            if (!usuarioLogeado.cambiarNombre(nuevoNombreUsuario)) {
+                                                IO.println("El nombre no es válido, vuelva a intentarlo");
+                                            }
+                                            else {
+                                                IO.println("""
+                                                        Nombre anterior: %s
+                                                        Nombre actual: %s
+                                                        
+                                                        """.formatted(nombreAnterior, nuevoNombreUsuario));
+
+                                                do {
+                                                    confirmarCambio = IO.readln("¿Está seguro de que quiere realizar el cambio? (s/n) ");
+
+                                                    if (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"))
+                                                        IO.println("Respuesta no válida");
+
+                                                } while (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"));
+
+                                                if (confirmarCambio.equalsIgnoreCase("s")) {
+                                                    IO.println("Nombre cambiado con éxito");
+                                                }
+
+                                                if (confirmarCambio.equalsIgnoreCase("n")) {
+                                                    usuarioLogeado.setNombre(nombreAnterior);
+                                                    IO.println("Cambio cancelado");
+                                                }
+
+                                                cambioCompletado = true;
+                                            }
+                                        }
+
+                                    } while (!cambioCompletado);
+                                    break;
+
+                                case 2: // Cambiar email usuario
+                                    String nuevoEmailUsuario;
+                                    do {
+                                        nuevoEmailUsuario = IO.readln("Introduce el nuevo email o 'salir' para cancelar: ");
+                                        if (nuevoEmailUsuario.equalsIgnoreCase("salir")) cambioCompletado = true;
+                                        else {
+                                            String emailAnterior = usuarioLogeado.getEmail();
+
+                                            if (!usuarioLogeado.cambiarEmail(nuevoEmailUsuario)) {
+                                                IO.println("El email no es válido, vuelva a intentarlo");
+                                            }
+                                            else {
+                                                IO.println("""
+                                                        Email anterior: %s
+                                                        Email actual: %s
+                                                        
+                                                        """.formatted(emailAnterior, nuevoEmailUsuario));
+
+                                                do {
+                                                    confirmarCambio = IO.readln("¿Está seguro de que quiere realizar el cambio? (s/n) ");
+
+                                                    if (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"))
+                                                        IO.println("Respuesta no válida");
+
+                                                } while (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"));
+
+                                                if (confirmarCambio.equalsIgnoreCase("s")) {
+                                                    IO.println("Email cambiado con éxito");
+                                                }
+
+                                                if (confirmarCambio.equalsIgnoreCase("n")) {
+                                                    usuarioLogeado.setEmail(emailAnterior);
+                                                    IO.println("Cambio cancelado");
+                                                }
+
+                                                cambioCompletado = true;
+                                            }
+                                        }
+
+                                    } while (!cambioCompletado);
+
+                                    break;
+
+                                case 3: // Cambiar telefono
+                                    String nuevoTelefonoUsuario;
+                                    do {
+                                        nuevoTelefonoUsuario = IO.readln("Introduce el nuevo teléfono o 'salir' para cancelar: ");
+                                        if (nuevoTelefonoUsuario.equalsIgnoreCase("salir")) cambioCompletado = true;
+                                        else {
+                                            String telefonolAnterior = usuarioLogeado.getTelefono();
+
+                                            if (!usuarioLogeado.cambiarTelefono(nuevoTelefonoUsuario)) {
+                                                IO.println("El teléfono no es válido, vuelva a intentarlo");
+                                            }
+                                            else {
+                                                IO.println("""
+                                                        Teléfono anterior: %s
+                                                        Teléfono actual: %s
+                                                        
+                                                        """.formatted(telefonolAnterior, nuevoTelefonoUsuario));
+
+                                                do {
+                                                    confirmarCambio = IO.readln("¿Está seguro de que quiere realizar el cambio? (s/n) ");
+
+                                                    if (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"))
+                                                        IO.println("Respuesta no válida");
+
+                                                } while (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"));
+
+                                                if (confirmarCambio.equalsIgnoreCase("s")) {
+                                                    IO.println("Teléfono cambiado con éxito");
+                                                }
+
+                                                if (confirmarCambio.equalsIgnoreCase("n")) {
+                                                    usuarioLogeado.setTelefono(telefonolAnterior);
+                                                    IO.println("Cambio cancelado");
+                                                }
+
+                                                cambioCompletado = true;
+                                            }
+                                        }
+
+                                    } while (!cambioCompletado);
+
+                                    break;
+
+                                case 4: // cambiar clave
+
+                                    do {
+                                        // Primero nos aseguramos de que el usuario logeado sepa su clave paara evitar fallos de seguridad
+                                        claveTecladoCambio = IO.readln("Introduzca su clave actual para cancelar: ");
+
+                                        // Si la clave introducida no coincide con la clave del usuario se le vuelve
+                                        // a pedir. Puede escribir salir para cancelar la operación
+
+                                        if (!claveTecladoCambio.equals(usuarioLogeado.getClave())) {
+                                            IO.println("La clave introducida no es correcta." +
+                                                    " Vuelva a intentarlo o escriba 'salir' para cancelar: ");
+                                            if (claveTecladoCambio.equalsIgnoreCase("salir")) cambioCompletado = true;
+
+                                        }
+
+                                        // Si la clave es correcta se hace el resto de la lógica
+                                        if (claveTecladoCambio.equals(usuarioLogeado.getClave())) {
+                                            // Se pide dos veces la clave para confirmarla y también se le da la opción de salir
+                                            do {
+                                                claveTeclado1 = IO.readln("Introduzca su nueva clave o 'salir' para cancelar ");
+
+                                                if (!claveTeclado1.equalsIgnoreCase("salir"))
+                                                    claveTeclado2 = IO.readln("Repita la nueva clave: ");
+
+                                                if (claveTeclado1.equalsIgnoreCase("salir")) cambioCompletado = true;
+                                                if (!cambioCompletado && !claveTeclado1.equals(claveTeclado2)) IO.println("Las claves no coinciden. Vuelva a intentarlo");
+
+                                            } while (!claveTeclado1.equals(claveTeclado2) && !claveTeclado1.equalsIgnoreCase("salir"));
+
+                                            // En este punto sabemos que las claves coinciden
+                                            // Ahora hacemos la logica de cambiar la clave
+
+                                            if (!cambioCompletado) {
+
+                                                // Hacemos la lógica de cambiar la clave
+                                                String claveAnterior = usuarioLogeado.getClave();
+
+                                                if (!usuarioLogeado.cambiarClave(claveTeclado1)) {
+                                                    IO.println("La clave no es válida, vuelva a intentarlo");
+                                                }
+                                                else {
+                                                    IO.println("""
+                                                        Clave anterior: %s
+                                                        Clave actual: %s
+                                                        
+                                                        """.formatted(claveAnterior, claveTeclado1));
+
+                                                    do {
+                                                        confirmarCambio = IO.readln("¿Está seguro de que quiere realizar el cambio? (s/n) ");
+
+                                                        if (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"))
+                                                            IO.println("Respuesta no válida");
+
+                                                    } while (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"));
+
+                                                    if (confirmarCambio.equalsIgnoreCase("s")) {
+                                                        IO.println("Clave cambiada con éxito");
+                                                        IO.println("Su nueva clave es: " + claveTeclado1);
+                                                    }
+
+                                                    if (confirmarCambio.equalsIgnoreCase("n")) {
+                                                        usuarioLogeado.setClave(claveAnterior);
+                                                        IO.println("Cambio cancelado");
+                                                    }
+                                                }
+
+                                                    cambioCompletado = true;
+                                            }
+                                        }
+
+                                        } while (!cambioCompletado);
+
+                                    break;
+                                case 5: // Salir
+                                    break;
+                                default:
+                                    IO.println("Opcion no válida");
+                                    break;
+
+                            }
+
+                        } while (opcionEditarUsuario != 5);
+
                         break;
 
-                    case 6:
+                    case 6: // Cerrar sesión
                         IO.println("¡Hasta luego %s!".formatted(usuarioLogeado.getNombre()));
-                        Utils.pulsaTeclaContinuar();
                         break;
 
                     default:
                         IO.println("Opción inválida.");
-                        Utils.pulsaTeclaContinuar();
                         break;
                 }
+
+                Utils.pulsaTeclaContinuar();
+
             } while (opcionUsuario != 6);
         }
 

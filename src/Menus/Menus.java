@@ -67,4 +67,17 @@ public class Menus {
                         ╚══════════════════════════════════════════════╝
                 """.formatted(nombre);
     }
+
+    public static String mostrarEditarUsuario() {
+        return """
+                        ╔══════════════════════════════════════════════╗
+                        ║     - + - + -   EDITAR PERFIL   - + - + -    ║
+                        ║  [1] Cambiar nombre                          ║
+                        ║  [2] Cambiar email                           ║
+                        ║  [3] Cambiar telefono                        ║
+                        ║  [4] Cambiar clave                           ║
+                        ║  [5] Salir                                   ║
+                        ╚══════════════════════════════════════════════╝
+                """;
+    }
 }

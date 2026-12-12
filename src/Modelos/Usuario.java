@@ -90,43 +90,39 @@ public class Usuario {
         return email.equalsIgnoreCase(this.email);
     }
 
-    // Metodo para cambiar el nombre a un propietario
+    // Metodo para cambiar el nombre a un usuario
     public boolean cambiarNombre(String nuevoNombreUsuario) {
-        if (nombre == null) return false;
         if (nuevoNombreUsuario.trim().isEmpty()) return false;
 
         nombre = nuevoNombreUsuario;
         return true;
     }
 
-    // Metodo para cambiar el email a un propietario
+    // Metodo para cambiar el email a un usuario
     public boolean cambiarEmail(String nuevoEmailUsuario) {
-        if (email == null) return false;
         if (nuevoEmailUsuario.trim().isEmpty()) return false;
 
         email = nuevoEmailUsuario;
         return true;
     }
 
-    // Metodo para cambiar la clave a un propietario
+    // Metodo para cambiar el telefono a un usuario
+    public boolean cambiarTelefono(String nuevoTelefonoUsuario) {
+        if (nuevoTelefonoUsuario.length() < 9) return false;
+
+        telefono = nuevoTelefonoUsuario;
+        return true;
+    }
+
+    // Metodo para cambiar la clave a un usuario
     public boolean cambiarClave(String nuevaClaveUsuario) {
-        if (clave == null) return false;
         if (nuevaClaveUsuario.trim().isEmpty()) return false;
 
         clave = nuevaClaveUsuario;
         return true;
     }
 
-    // Metodo para cambiar el telefono a un propietario
-    public boolean cambiarTelefono(String nuevoTelefonoUsuario) {
-        if (telefono == null) return false;
-        if (telefono.length() < 9) return false;
-
-        telefono = nuevoTelefonoUsuario;
-        return true;
-    }
-
-    public String pintaPropietario() {
+    public String pintaUsuario() {
         return """
                            ✧ ･ ♡ ･ ✧         ✧ ･ ♡ ･ ✧
                          ☆           ･     ･           ☆
@@ -152,6 +148,19 @@ public class Usuario {
                 telefono
         );
     }
+
+    public String pintaReservas() {
+        String pintaReservas = "";
+
+        if (reserva1 != null) pintaReservas += "\n" + reserva1.pintarReserva();
+        if (reserva2 != null) pintaReservas += "\n" + reserva2.pintarReserva();
+        if (reserva1 == null && reserva2 == null) pintaReservas += "No tiene ninguna reserva activa";
+
+        return pintaReservas;
+
+    }
+
+
 
 
 

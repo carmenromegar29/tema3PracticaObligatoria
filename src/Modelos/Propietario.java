@@ -164,21 +164,21 @@ public class Propietario {
         return true;
     }
 
-    // Metodo para cambiar la clave a un propietario
-    public boolean cambiarClave(String nuevaClavePropietario) {
-        if (clave == null) return false;
-        if (nuevaClavePropietario.trim().isEmpty()) return false;
-
-        clave = nuevaClavePropietario;
-        return true;
-    }
-
     // Metodo para cambiar el telefono a un propietario
     public boolean cambiarTelefono(String nuevoTelefonoPropietario) {
         if (telefono == null) return false;
         if (telefono.length() < 9) return false;
 
         telefono = nuevoTelefonoPropietario;
+        return true;
+    }
+
+    // Metodo para cambiar la clave a un propietario
+    public boolean cambiarClave(String nuevaClavePropietario) {
+        if (clave == null) return false;
+        if (nuevaClavePropietario.trim().isEmpty()) return false;
+
+        clave = nuevaClavePropietario;
         return true;
     }
 
