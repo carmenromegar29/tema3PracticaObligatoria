@@ -1,6 +1,8 @@
 import Menus.Menus;
 import Modelos.Propietario;
+import Modelos.Reserva;
 import Modelos.Usuario;
+import Modelos.Vivienda;
 import Utils.Utils;
 
 void main() {
@@ -9,6 +11,8 @@ void main() {
     int opcionMenuPrincipal = 0, tipoLogin, tipoRegistro, opcionUsuario = 0, opcionPropietario = 0, opcionAdmin = 0;
     Usuario usuario1 = null, usuario2 = null, usuarioLogeado = null;
     Propietario propietario1 = null, propietario2 = null, propietarioLogeado = null;
+    Vivienda viviendaActual = null;
+    Reserva reservaActual = null;
     String emailTeclado, nombreTeclado, claveTeclado1, claveTeclado2, telefonoTeclado;
     final String EMAIL_ADMIN = "admin", CLAVE_ADMIN = "admin";
 

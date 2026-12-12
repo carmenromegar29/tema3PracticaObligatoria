@@ -12,8 +12,8 @@ void main() {
     LocalDate entrada1 = LocalDate.of(2026, 12, 9);
     LocalDate entrada2 = LocalDate.of(2026, 12, 15);
 
-    Reserva reserva1 = new Reserva(3, entrada1, 3);
-    Reserva reserva2 = new Reserva(3, entrada2, 3);
+    Reserva reserva1 = new Reserva(3, entrada1, propietaria.getVivienda());
+    Reserva reserva2 = new Reserva(3, entrada2, propietaria.getVivienda());
     vivienda1.setReserva1(reserva1);
 
     IO.println(propietaria.establecerPeriodoNoDisponibilidad(3, LocalDate.of(2026, 12, 16)));
