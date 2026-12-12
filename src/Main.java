@@ -2,6 +2,7 @@ import Menus.Menus;
 import Modelos.Propietario;
 import Modelos.Reserva;
 import Modelos.Usuario;
+import Modelos.Vivienda;
 import Utils.Utils;
 
 void main() {
@@ -10,7 +11,9 @@ void main() {
     int opcionMenuPrincipal = 0, opcionEditarUsuario = 0, tipoLogin, tipoRegistro, opcionUsuario = 0, opcionPropietario = 0, opcionAdmin = 0;
     Usuario usuario1 = null, usuario2 = null, usuarioLogeado = null;
     Propietario propietario1 = null, propietario2 = null, propietarioLogeado = null;
-    String emailTeclado, nombreTeclado, claveTeclado1 = "", claveTeclado2 = "", claveTecladoCambio, telefonoTeclado, confirmarCambio = "";
+    Vivienda viviendaActual = null;
+    Reserva reservaActual = null;
+    String emailTeclado, nombreTeclado, claveTeclado1, claveTeclado2 = "", claveTecladoCambio, telefonoTeclado, confirmarCambio = "";
     final String EMAIL_ADMIN = "admin", CLAVE_ADMIN = "admin";
     boolean cambioCompletado = false;
 
@@ -20,7 +23,7 @@ void main() {
         usuario1 = new Usuario("Pepe", "pepe@gmail.com", "pass", "555121212");
         propietario1 = new Propietario("Lola", "lola@gmail.com", "pass", "555343434");
         propietario1.crearVivienda("Piso en Granada", "Granada", "Calle Las Torres, 31", 5, 40);
-        Reserva reserva1 = new Reserva(4, LocalDate.now(), 3);
+        Reserva reserva1 = new Reserva(4, LocalDate.now(), 3, usuario1, propietario1.getVivienda());
         usuario1.setReserva1(reserva1);
         propietario1.getVivienda().setReserva1(reserva1);
     }

@@ -185,7 +185,7 @@ public class Propietario {
     // Metodo que establece un periodo de no disponibilidad en la vivienda del propietario.
     public boolean establecerPeriodoNoDisponibilidad(int numNoches, LocalDate fechaEntrada) {
         if (vivienda.getReserva1() != null && vivienda.getReserva2() != null) return false;
-        Reserva reservaPeriodoNoDisponibilidad = new Reserva(numNoches, fechaEntrada);
+        Reserva reservaPeriodoNoDisponibilidad = new Reserva(numNoches, fechaEntrada, vivienda);
         if (vivienda.getReserva1() == null && !vivienda.getReserva2().seSolapaCon(reservaPeriodoNoDisponibilidad)) {
             vivienda.setReserva1(reservaPeriodoNoDisponibilidad);
             return true;
@@ -194,6 +194,12 @@ public class Propietario {
             return true;
         }
         return false;
+    }
+
+    // Metodo que comprueba si el propietario tiene su vivienda en la ciudad buscada.
+    public boolean comprobarLocalidad(String localidad) {
+        if (vivienda == null) return false;
+        return vivienda.getLocalidad().equalsIgnoreCase(localidad);
     }
 
     public String pintaPropietario() {

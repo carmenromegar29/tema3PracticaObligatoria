@@ -9,21 +9,21 @@ public class Vivienda {
     private int identificador;
     private String nombre;
     private String localidad;
-    private String direccion; // Preguntar a Carlos si pongo solo un String, o lo pongo como calle y numero
-    private int numeroMaxHuespedes;
+    private String direccion;
+    private int maxHuespedes;
     private double precioNoche;
     private Reserva reserva1;
     private Reserva reserva2;
 
 
     // CONSTRUCTOR Preguntar si dejamos que se cree una vivienda con un nombre/nombre no valido y posible solucion
-    public Vivienda(String nombre, String localidad, String direccion, int numeroMaxHuespedes, double precioNoche) {
+    public Vivienda(String nombre, String localidad, String direccion, int maxHuespedes, double precioNoche) {
         viviendasCreadas++; //actualizamos el contador viviendasCreadas para que cada vez que se cree una vivienda se sume 1
         identificador = viviendasCreadas; // Asignamos el valor de viviendasCreadas que se va actualizando automaticamente al identificador
         this.nombre = nombre;
         this.localidad = localidad;
         this.direccion = direccion;
-        this.numeroMaxHuespedes = numeroMaxHuespedes;
+        this.maxHuespedes = maxHuespedes;
         this.precioNoche = precioNoche;
     }
 
@@ -58,11 +58,11 @@ public class Vivienda {
     public void setDireccion(String direccion) {
         this.direccion = direccion;
     }
-    public int getNumeroMaxHuespedes() {
-        return numeroMaxHuespedes;
+    public int getMaxHuespedes() {
+        return maxHuespedes;
     }
-    public void setNumeroMaxHuespedes(int numeroMaxHuespedes) {
-        this.numeroMaxHuespedes = numeroMaxHuespedes;
+    public void setMaxHuespedes(int maxHuespedes) {
+        this.maxHuespedes = maxHuespedes;
     }
     public double getPrecioNoche() {
         return precioNoche;
@@ -82,23 +82,23 @@ public class Vivienda {
     public void setReserva2(Reserva reserva2) {
         this.reserva2 = reserva2;
     }
+
     // OTROS METODOS
 
     // Metodo que sirve para ver las reservas de una vivienda
     // todo public String verReservas();
 
     // Metodo que comprueba la disponibilidad de una vivienda.
-    public boolean comprobarDisponibilidad(Reserva reserva) {
-        if (reserva1 != null && reserva2 != null) return false;
-        if (reserva1 != null && reserva1.seSolapaCon(reserva)) return false;
-        if (reserva2 != null && reserva2.seSolapaCon(reserva)) return false;
-        return true;
+    public boolean estaDisponible(Reserva reserva) {
+        if (reserva1 != null && reserva2 != null) return true;
+        if (reserva1 != null && !reserva1.seSolapaCon(reserva)) return true;
+        if (reserva2 != null && !reserva2.seSolapaCon(reserva)) return true;
+        return false;
     }
 
     // Metodo que comprueba la capacidad de huéspedes de una vivienda.
-    public boolean comprobarHuespedes(Reserva reserva) {
-        if (numeroMaxHuespedes < reserva.getNumHuespedes()) return false;
-        return true;
+    public boolean cabenHuespedes(Reserva reserva) {
+        return maxHuespedes >= reserva.getNumHuespedes();
     }
 
     // Metodo para cambiar el nombre a una vivienda
@@ -125,7 +125,7 @@ public class Vivienda {
     // Metodo para cambiar el número máximo de huéspedes una vivienda
     protected boolean cambiarNumMaxHuespedes(int nuevoNumMaxHuespedes) {
         if (nuevoNumMaxHuespedes <= 0) return false; // Comprobamos que el numero maximo de huéspedes sea mayor que 0
-        numeroMaxHuespedes = nuevoNumMaxHuespedes;
+        maxHuespedes = nuevoNumMaxHuespedes;
         return true;
     }
 
@@ -162,7 +162,7 @@ public class Vivienda {
                 nombre.toUpperCase(),
                 localidad,
                 direccion,
-                numeroMaxHuespedes,
+                maxHuespedes,
                 String.format("%.2f €", precioNoche)
         ));
     }
@@ -195,22 +195,21 @@ public class Vivienda {
                 identificador,
                 localidad,
                 direccion,
-                numeroMaxHuespedes,
+                maxHuespedes,
                 String.format("%.2f €", precioNoche)));
         return null;
     }
 
-
+    // toString
     @Override
     public String toString() {
-        return "Vivienda{" +
-                "identificador=" + identificador +
-                ", nombre='" + nombre + '\'' +
-                ", localidad='" + localidad + '\'' +
-                ", direccion='" + direccion + '\'' +
-                ", numeroMaxHuespedes=" + numeroMaxHuespedes +
-                ", precioNoche=" + precioNoche +
-                '}';
+        return """
+        === Alojamiento con ID: %d ===
+        Vivienda: %s
+        Localidad: %s
+        Dirección: %s
+        Número de huéspedes máximo: %d
+        Precio por noche: %.2f €""".formatted(identificador, nombre, localidad, direccion, maxHuespedes, precioNoche);
     }
 
 
