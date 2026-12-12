@@ -128,12 +128,10 @@ public class Reserva {
         ├──────────────────────┼─────────────────────┤
         │ ♡ Identificador      │ %-19d │
         │ ♡ Fecha reserva      │ %-19s │
-        │ ♡ Alojamiento        │ %-19s │
         │ ♡ Fecha entrada      │ %-19s │
         │ ♡ Fecha salida       │ %-19s │
         │ ♡ Número de noches   │ %-19d │
         │ ♡ Número huéspedes   │ %-19d │
-        │ ♡ Usuario            │ %-19s │
         ├──────────────────────┼─────────────────────┤
         │ ♡ PRECIO TOTAL       │ %16.2f €  │
         └──────────────────────┴─────────────────────┘
