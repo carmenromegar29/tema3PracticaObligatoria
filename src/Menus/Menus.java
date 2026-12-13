@@ -41,14 +41,14 @@ public class Menus {
                         ♡ ¡Bienvenid@ %s!
                         ╔══════════════════════════════════════════════╗
                         ║  - + - + -   MENÚ DE PROPIETARIO   - + - + - ║
-                        ║  [1] Añadir mi vivienda                      ║
+                        ║  [1] Añadir vivienda                         ║
                         ║  [2] Ver mi vivienda                         ║
                         ║  [3] Editar mi vivienda                      ║
                         ║  [4] Establecer un periodo de no             ║
                         ║      disponibilidad para mi vivienda         ║
                         ║  [5] Ver mi perfil                           ║
                         ║  [6] Modificar mi perfil                     ║
-                        ║  [7] Cerrar sessión                          ║
+                        ║  [7] Cerrar sesión                           ║
                         ╚══════════════════════════════════════════════╝
                 """.formatted(nombre);
     }

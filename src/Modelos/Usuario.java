@@ -76,7 +76,19 @@ public class Usuario {
 
     // OTROS MÉTODOS
 
-    // todo metodo verReservas;
+    // metodo para ver las reservas de un usuario;
+    public String verReservas() {
+        String pintaReservas = "";
+
+        if (reserva1 != null) pintaReservas += "\n" + reserva1.pintarReserva();
+        if (reserva2 != null) pintaReservas += "\n" + reserva2.pintarReserva();
+        if (reserva1 == null && reserva2 == null) pintaReservas += "No tiene ninguna reserva activa";
+
+        return pintaReservas;
+
+    }
+
+
     // todo metodo crearReserva;
     // todo metodo cancelarReserva;
 
@@ -148,20 +160,5 @@ public class Usuario {
                 telefono
         );
     }
-
-    public String pintaReservas() {
-        String pintaReservas = "";
-
-        if (reserva1 != null) pintaReservas += "\n" + reserva1.pintarReserva();
-        if (reserva2 != null) pintaReservas += "\n" + reserva2.pintarReserva();
-        if (reserva1 == null && reserva2 == null) pintaReservas += "No tiene ninguna reserva activa";
-
-        return pintaReservas;
-
-    }
-
-
-
-
 
 }

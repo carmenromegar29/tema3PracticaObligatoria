@@ -116,10 +116,7 @@ public class Reserva {
     }
 
     // Metodo que pinta la reserva.
-
-
-    @Override
-    public String toString() {
+    public String pintarReserva() {
         if (!ES_PERIODO_NO_DISPONIBILIDAD) return """
         ╭────────────────────────────────────────────╮
             ♡ DETALLES DE TU RESERVA con ID: %d ♡

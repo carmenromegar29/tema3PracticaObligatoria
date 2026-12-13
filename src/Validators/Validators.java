@@ -2,18 +2,37 @@ package Validators;
 
 public class Validators {
 
-    // Metodo para validad el nombre de la vivienda
-    public boolean esNombreValido(String nombre) {
-        nombre = nombre.trim(); // Limpiamos los espacios por delante y por detras
+    // Metodo para validar el nombre de la vivienda
+    public static boolean esNombreValido(String nombre) {
+       if (nombre.isBlank()) return false;
 
-        if (nombre.length() < 5) return false; // Si la longitud del nombre es menor que 5, el nombre no es valido
+        return true;
+    }
 
-        int contadorLetras = 0;
-        for (int i = 0; i < nombre.length(); i++) { // Recorremos el nombre buscando si tiene letras y cuantas tiene
-            if (Character.isLetter(nombre.charAt(i))) contadorLetras++;
-        }
+    // Metodo para validar la localidad de la vivienda
+    public static boolean esLocalidadValida(String localidad) {
+        if (localidad.isBlank()) return false;
 
-        if (contadorLetras < 3) return false; // Si el nombre tiene menos de 3 letras no es valido
+        return true;
+    }
+
+    // Metodo para validar el la direccion de la vivienda
+    public static boolean esDireccionValida(String direccion) {
+        if (direccion.isBlank()) return false;
+
+        return true;
+    }
+
+    // Metodo para validar el numero maximo de huespedes de la vivienda
+    public static boolean esNumMaxHuespedesValido(int numMaxHuespedes) {
+        if (numMaxHuespedes <= 0) return false;
+
+        return true;
+    }
+
+    // Metodo para validar el precio por noche de la vivienda
+    public static boolean esPrecioValido(double precioNoche) {
+        if (precioNoche <= 0) return false;
 
         return true;
     }
