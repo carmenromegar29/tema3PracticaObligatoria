@@ -88,7 +88,7 @@ public class Vivienda {
     // Metodo que sirve para ver las reservas de una vivienda
     // todo public String verReservas();
 
-    // Metodo que comprueba la disponibilidad de una vivienda.
+    // Metodo que devuelve true si la vivienda está disponible.
     public boolean estaDisponible(Reserva reserva) {
         if (reserva1 != null && reserva2 != null) return true;
         if (reserva1 != null && !reserva1.seSolapaCon(reserva)) return true;
@@ -96,9 +96,24 @@ public class Vivienda {
         return false;
     }
 
-    // Metodo que comprueba la capacidad de huéspedes de una vivienda.
+    // Metodo que devuelve true si la vivienda tiene espacio suficiente.
     public boolean cabenHuespedes(Reserva reserva) {
         return maxHuespedes >= reserva.getNumHuespedes();
+    }
+
+    // Metodo que devuelve true si la vivienda está disponible y tiene espacio suficiente.
+    public boolean disponibleYCaben(Reserva reserva) {
+        return estaDisponible(reserva) && cabenHuespedes(reserva);
+    }
+
+    // Metodo que devuelve true si la vivienda NO está disponible pero tiene espacio suficiente.
+    public boolean noDisponiblePeroCaben(Reserva reserva) {
+        return !estaDisponible(reserva) && cabenHuespedes(reserva);
+    }
+
+    // Metodo que devuelve true si no se pueden hacer más reservas en la vivienda.
+    public boolean reservasAgotadas() {
+        return reserva1 != null && reserva2 != null;
     }
 
     // Metodo para cambiar el nombre a una vivienda

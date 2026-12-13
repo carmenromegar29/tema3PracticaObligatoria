@@ -189,7 +189,8 @@ public class Propietario {
         if (vivienda.getReserva1() == null && !vivienda.getReserva2().seSolapaCon(reservaPeriodoNoDisponibilidad)) {
             vivienda.setReserva1(reservaPeriodoNoDisponibilidad);
             return true;
-        } else if (vivienda.getReserva2() == null && !vivienda.getReserva1().seSolapaCon(reservaPeriodoNoDisponibilidad)) {
+        }
+        if (vivienda.getReserva2() == null && !vivienda.getReserva1().seSolapaCon(reservaPeriodoNoDisponibilidad)) {
             vivienda.setReserva2(reservaPeriodoNoDisponibilidad);
             return true;
         }
@@ -197,7 +198,7 @@ public class Propietario {
     }
 
     // Metodo que comprueba si el propietario tiene su vivienda en la ciudad buscada.
-    public boolean comprobarLocalidad(String localidad) {
+    public boolean tieneViviendaEn(String localidad) {
         if (vivienda == null) return false;
         return vivienda.getLocalidad().equalsIgnoreCase(localidad);
     }
