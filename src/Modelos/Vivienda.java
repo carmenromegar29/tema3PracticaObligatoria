@@ -137,8 +137,8 @@ public class Vivienda {
     }
 
     // Metodo pinta vivienda para el usuario (aún quedan añadir algunas funcionalidades)
-    public void pintaViviendaUsuario() {
-        System.out.print("""
+    public String pintaViviendaUsuario() {
+        return """
                                /\\
                               /  \\
                              /    \\
@@ -150,26 +150,25 @@ public class Vivienda {
                            |   __   |
                            |__|  |__|
             +-------------------------------------------------------+
-            | %-53.53s |
+            | %-53s |
             +------------------+------------------------------------+
-            | Localidad        | %-34.34s |
-            | Dirección        | %-34.34s |
+            | Localidad        | %-34s |
+            | Dirección        | %-34s |
             | Máx. huéspedes   | %-34d |
             | Precio por noche | %-34s |
-            | Disponible       | %-34.34s |
             +------------------+------------------------------------+
             """.formatted(
                 nombre.toUpperCase(),
                 localidad,
                 direccion,
                 maxHuespedes,
-                String.format("%.2f €", precioNoche)
-        ));
+                String.format("%.2f €", precioNoche));
+
     }
 
     // Metodo pinta vivienda para el propietario (aún quedan añadir algunas funcionalidades)
     public String pintaViviendaPropietario() {
-        System.out.print("""
+        return """
                                /\\
                               /  \\
                              /    \\
@@ -181,14 +180,13 @@ public class Vivienda {
                            |   __   |
                            |__|  |__|
             +-------------------------------------------------------+
-            | %-53.53s |
+            | %-53s |
             +------------------+------------------------------------+
             | Identificador    | %-34d |
-            | Localidad        | %-34.34s |
-            | Dirección        | %-34.34s |
+            | Localidad        | %-34s |
+            | Dirección        | %-34s |
             | Máx. huéspedes   | %-34d |
             | Precio por noche | %-34s |
-            | Disponible       | %-34.34s |
             +------------------+------------------------------------+
             """.formatted(
                 nombre.toUpperCase(),
@@ -196,8 +194,7 @@ public class Vivienda {
                 localidad,
                 direccion,
                 maxHuespedes,
-                String.format("%.2f €", precioNoche)));
-        return null;
+                String.format("%.2f €", precioNoche));
     }
 
     // toString

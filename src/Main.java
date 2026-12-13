@@ -4,6 +4,7 @@ import Modelos.Reserva;
 import Modelos.Usuario;
 import Modelos.Vivienda;
 import Utils.Utils;
+import Validators.Validators;
 
 void main() {
 
@@ -15,7 +16,7 @@ void main() {
     Reserva reservaActual = null;
     String emailTeclado, nombreTeclado, claveTeclado1, claveTeclado2 = "", claveTecladoCambio, telefonoTeclado, confirmarCambio = "";
     final String EMAIL_ADMIN = "admin", CLAVE_ADMIN = "admin";
-    boolean cambioCompletado = false;
+    boolean cambioCompletado = false, finRegistroVivienda = false;
 
     // Damos la opción de arrancar con valores de prueba.
     String inicioDePrueba = IO.readln("¿Quieres arrancar el programa con valores de prueba? (s/n): ");
@@ -105,19 +106,18 @@ void main() {
                 Utils.limpiaPantalla();
                 IO.println(Menus.mostrarMenuUsuario(usuarioLogeado.getNombre()));
                 opcionUsuario = Integer.parseInt(IO.readln("Introduce la opción deseada: "));
-
                 Utils.limpiaPantalla();
 
                 switch (opcionUsuario) {
-                    case 1: // Buscar un alojamiento
+                    case 1: // todo Buscar un alojamiento
 
                         break;
 
                     case 2: // Ver mis reservas
-                        IO.println(usuarioLogeado.pintaReservas());
+                        IO.println(usuarioLogeado.verReservas());
                         break;
 
-                    case 3: // Cancelar una reserva
+                    case 3: // todo Cancelar una reserva
                         break;
 
                     case 4: // Ver mi perfil
@@ -369,36 +369,182 @@ void main() {
                 Utils.limpiaPantalla();
                 IO.println(Menus.mostrarMenuPropietario(propietarioLogeado.getNombre()));
                 opcionPropietario = Integer.parseInt(IO.readln("Introduce la opción deseada: "));
+                Utils.limpiaPantalla();
+
 
                 switch (opcionPropietario) {
-                    case 1:
+                    case 1: // Añadir vivienda
+
+                        if (propietarioLogeado.getVivienda() != null) {
+                            IO.println("No es posible registrar otra vivienda porque se ha alcanzado el numero maximo" +
+                                    " de viviendas registradas");
+                            break;
+                        }
+
+                        IO.println("""
+                                ╭────────────────────────────────────────────╮
+                                              ♡ NUEVA VIVIENDA ♡
+                                ╰────────────────────────────────────────────╯
+                                """);
+
+                        // Reinicializamos las variables
+                        String nombreVivienda;
+                        String localidadVivienda;
+                        String direccionVivienda;
+                        String respuestaTeclado;
+                        int numMaxHuespedesVivienda = 0;
+                        double precioNocheVivienda = 0;
+                        finRegistroVivienda = false;
+
+                        // Pedimos y validamos cada dato antes de pasarlo al constructor de crear vivienda
+
+                        // Pedimos el nombre y lo validamos
+                        do {
+                            nombreVivienda = IO.readln("Introduzca el nombre de la vivienda o 'salir' para cancelar: ");
+
+                            if (!Validators.esNombreValido(nombreVivienda))
+                                IO.println("El nombre de la vivienda no es valido. Vuelva a intentarlo: ");
+
+                            if (nombreVivienda.equalsIgnoreCase("salir")) finRegistroVivienda = true;
+
+                        } while (!finRegistroVivienda && !Validators.esNombreValido(nombreVivienda));
+
+                        // Si ha elegido poner fin al registro, vuelve al menu de propietario
+                        if (finRegistroVivienda) break;
+
+
+
+                        // Pedimos la localidad y la validamos
+                        do {
+                            localidadVivienda = IO.readln("Introduzca la localidad de la vivienda o 'salir' para cancelar: ");
+
+                            if (!Validators.esLocalidadValida(localidadVivienda))
+                                IO.println("La localidad de la vivienda no es valida. Vuelva a intentarlo: ");
+
+                            if (localidadVivienda.equalsIgnoreCase("salir")) finRegistroVivienda = true;
+
+                        } while (!finRegistroVivienda && !Validators.esLocalidadValida(localidadVivienda));
+
+                        // Si ha elegido poner fin al registro, vuelve al menu de propietario
+                        if (finRegistroVivienda) break;
+
+
+
+                        // Pedimos la direccion y la validamos
+                        do {
+                            direccionVivienda = IO.readln("Introduzca la direccion de la vivienda o 'salir' para cancelar: ");
+
+                            if (!Validators.esDireccionValida(direccionVivienda))
+                                IO.println("La direccion de la vivienda no es valido. Vuelva a intentarlo: ");
+
+                            if (direccionVivienda.equalsIgnoreCase("salir")) finRegistroVivienda = true;
+
+                        } while (!finRegistroVivienda && !Validators.esDireccionValida(direccionVivienda));
+
+                        // Si ha elegido poner fin al registro, vuelve al menu de propietario
+                        if (finRegistroVivienda) break;
+
+
+
+                        // Pedimos el numero maximo de huespedes y lo validamos
+                        do {
+                            respuestaTeclado = IO.readln("Introduzca el numero maximo de huespedes de la vivienda o 'salir' para cancelar: ");
+
+                            if (respuestaTeclado.equalsIgnoreCase("salir")) finRegistroVivienda = true;
+                            else {
+                                numMaxHuespedesVivienda = Integer.parseInt(respuestaTeclado);
+                                if (!Validators.esNumMaxHuespedesValido(numMaxHuespedesVivienda))
+                                    IO.println("El numero maximo de huespedes no es valido. Vuelva a intentarlo: ");
+
+                            }
+
+                        } while (!finRegistroVivienda && !Validators.esNumMaxHuespedesValido(numMaxHuespedesVivienda));
+
+                        // Si ha elegido poner fin al registro, vuelve al menu de propietario
+                        if (finRegistroVivienda) break;
+
+
+
+
+                        // Pedimos el precio por noche y lo validamos
+                        do {
+                            respuestaTeclado = IO.readln("Introduzca el precio por noche de la vivienda o 'salir' para cancelar: ");
+
+                            if (respuestaTeclado.equalsIgnoreCase("salir")) finRegistroVivienda = true;
+                            else {
+                                precioNocheVivienda = Double.parseDouble(respuestaTeclado);
+                                if (!Validators.esPrecioValido(precioNocheVivienda))
+                                    IO.println("El precio por noche no es valido. Vuelva a intentarlo: ");
+
+                            }
+
+                        } while (!finRegistroVivienda && !Validators.esPrecioValido(precioNocheVivienda));
+
+                        // Si ha elegido poner fin al registro, vuelve al menu de propietario
+                        if (finRegistroVivienda) break;
+
+
+                        // Una vez tenemos todos los datos validados, mostramos un resumen de la
+                        IO.println("""
+                                        ╭──────────────────────────────────────────────────╮
+                                                     ♡ RESUMEN DE TU VIVIENDA ♡
+                                        ╰──────────────────────────────────────────────────╯
+                                        ┌─────────────────┬────────────────────────────────┐
+                                        │ ♡ Nombre        │ %-30.30s │
+                                        │ ♡ Localidad     │ %-30.30s │
+                                        │ ♡ Dirección     │ %-30.30s │
+                                        │ ♡ Huéspedes     │ %-30d │
+                                        │ ♡ Precio noche  │ %-28.2f € │
+                                        ╰─────────────────────── ୨୧ ───────────────────────╯
+                                        """.formatted(
+                                        nombreVivienda,
+                                        localidadVivienda,
+                                        direccionVivienda,
+                                        numMaxHuespedesVivienda,
+                                        precioNocheVivienda));
+
+                        // Pedimos confirmacion para crear la vivienda
+                        respuestaTeclado = IO.readln("♡ ¿Guardar vivienda? (s/n): ");
+
+                        // Si la respuesta es si, se llama al metodo de crear una vivienda y si no se cancela la operacion
+                        // y vuelve al menu de usuario
+
+                        if (respuestaTeclado.equalsIgnoreCase("s")) {
+                            propietarioLogeado.crearVivienda(nombreVivienda, localidadVivienda, direccionVivienda, numMaxHuespedesVivienda, precioNocheVivienda);
+                            IO.println("♡ Vivienda creada correctamente ♡");
+
+                        } else IO.println("♡ Creación cancelada ♡");
+
+
+                        break;
+                    case 2: // Ver mi vivienda
+                        IO.println(propietarioLogeado.verVivienda());
                         break;
 
-                    case 2:
+                    case 3: // Editar mi vivienda
                         break;
 
-                    case 3:
+                    case 4: // Establecer un periodo de no disponibilidad para mi vivienda
                         break;
 
-                    case 4:
+                    case 5: // Ver mi perfil
+                        IO.println(propietarioLogeado.pintaPropietario());
                         break;
 
-                    case 5:
-                        break;
-
-                    case 6:
+                    case 6: // Modificar mi perfil
                         break;
 
                     case 7:
                         IO.println("¡Hasta luego %s!".formatted(propietarioLogeado.getNombre()));
-                        Utils.pulsaTeclaContinuar();
                         break;
 
                     default:
                         IO.println("Opción inválida.");
-                        Utils.pulsaTeclaContinuar();
                         break;
                 }
+
+                Utils.pulsaTeclaContinuar();
+
             } while (opcionPropietario != 7);
         }
 
