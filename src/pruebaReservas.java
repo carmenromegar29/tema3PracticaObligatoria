@@ -41,7 +41,7 @@ void main() {
         IO.println("\nAhora el usuario va a buscar un alojamiento.");
         localidadTeclado = IO.readln("Introduce una ciudad para buscar: ");
         // Si no hay alojamientos en esa ciudad, lo decimos y detenemos la búsqueda.
-        if (!propietario1.comprobarLocalidad(localidadTeclado)) IO.println("No hay alojamientos en esa localidad");
+        if (!propietario1.tieneViviendaEn(localidadTeclado)) IO.println("No hay alojamientos en esa localidad");
         else {
             Vivienda viviendaEncontrada1 = propietario1.getVivienda();
             // Pedimos el resto de datos para la reserva.

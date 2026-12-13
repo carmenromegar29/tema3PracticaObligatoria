@@ -20,7 +20,7 @@ public class Reserva {
     private double precioNoche;
     private double precioTotal;
 
-    // CONSTRUCTOR para usuarios
+    // CONSTRUCTOR completo para tests.
     public Reserva(int noches, LocalDate fechaEntrada, int numHuespedes, Usuario usuario, Vivienda vivienda) {
         reservasCreadas++; // Actualizamos la variable de clase cada vez que se cree una reserva.
         ID = reservasCreadas; // Asignamos al id el valor de reservasCreadas.
@@ -32,9 +32,39 @@ public class Reserva {
         this.fechaEntrada = fechaEntrada;
         fechaSalida = fechaEntrada.plusDays(noches);
         this.numHuespedes = numHuespedes;
+        precioNoche = vivienda.getPrecioNoche();
+        precioTotal = precioNoche * noches;
     }
 
-    // CONSTRUCTOR como periodo de no disponibilidad para propietarios
+    // CONSTRUCTOR para usuarios al iniciar la búsqueda de alojamiento.
+    public Reserva(int noches, LocalDate fechaEntrada, int numHuespedes, Usuario usuario) {
+        reservasCreadas++; // Actualizamos la variable de clase cada vez que se cree una reserva.
+        ID = reservasCreadas; // Asignamos al id el valor de reservasCreadas.
+        ES_PERIODO_NO_DISPONIBILIDAD = false;
+        nombreUsuario = usuario.getNombre();
+        this.noches = noches;
+        fechaReserva = LocalDate.now();
+        this.fechaEntrada = fechaEntrada;
+        fechaSalida = fechaEntrada.plusDays(noches);
+        this.numHuespedes = numHuespedes;
+    }
+
+    // CONSTRUCTOR para usuarios al completar la búsqueda de alojamiento.
+    public Reserva(Reserva reserva, Vivienda vivienda) {
+        ID = reserva.ID;
+        ES_PERIODO_NO_DISPONIBILIDAD = false;
+        nombreUsuario = reserva.nombreUsuario;
+        nombreVivienda = vivienda.getNombre();
+        noches = reserva.noches;
+        fechaReserva = reserva.fechaReserva;
+        fechaEntrada = reserva.fechaEntrada;
+        fechaSalida = reserva.fechaSalida;
+        numHuespedes = reserva.numHuespedes;
+        precioNoche = vivienda.getPrecioNoche();
+        precioTotal = precioNoche * noches;
+    }
+
+    // CONSTRUCTOR como periodo de no disponibilidad para propietarios.
     public Reserva(int noches, LocalDate fechaEntrada, Vivienda vivienda) {
         reservasCreadas++; // Actualizamos la variable de clase cada vez que se cree una reserva
         ID = reservasCreadas; // Asignamos al id el valor de reservasCreadas.
@@ -113,6 +143,14 @@ public class Reserva {
     public void asignarPrecio(Vivienda vivienda) {
         setPrecioNoche(vivienda.getPrecioNoche());
         setPrecioTotal(precioNoche * noches);
+    }
+
+    // toString
+
+
+    @Override
+    public String toString() {
+        return "Reserva{}";
     }
 
     // Metodo que pinta la reserva.

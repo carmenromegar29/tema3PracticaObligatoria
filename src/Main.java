@@ -110,7 +110,117 @@ void main() {
 
                 switch (opcionUsuario) {
                     case 1: // todo Buscar un alojamiento
+                        boolean busquedaTerminada = false, reservaCompletada = false;;
+                        String localidadTeclado = "";
 
+                        if (usuarioLogeado.getReserva1() != null && usuarioLogeado.getReserva2() != null) {
+                            IO.println("Número máximo de reservas alcanzado, no puedes hacer más.");
+                            busquedaTerminada = true;
+                        }
+
+                        // Iniciamos el bucle de búsqueda de alojamiento y las variables necesarias.
+                        while (!localidadTeclado.equalsIgnoreCase("salir") && !busquedaTerminada) {
+                            Vivienda alojamiento1 = null;
+                            Vivienda alojamiento2 = null;
+                            Vivienda seleccionada = null;
+                            Reserva busqueda = null, completada = null;
+                            boolean hayAlojamiento1 = false, hayAlojamiento2 = false, libre1 = false, libre2 = false;
+
+                            // Pedimos los datos para que el usuario busque alojamiento.
+                            localidadTeclado = IO.readln("Introduce una ciudad para buscar o 'salir' para cancelar: ");
+
+                            // Si no hay alojamientos en esa ciudad, lo decimos y detenemos la búsqueda.
+                            if (propietario1 != null && propietario1.tieneViviendaEn(localidadTeclado)) {
+                                hayAlojamiento1 = true;
+                                alojamiento1 = propietario1.getVivienda();
+                            }
+                            if (propietario2 != null && propietario2.tieneViviendaEn(localidadTeclado)) {
+                                hayAlojamiento2 = true;
+                                alojamiento2 = propietario2.getVivienda();
+                            }
+                            if (!hayAlojamiento1 && !hayAlojamiento2 && !localidadTeclado.equalsIgnoreCase("salir")) {
+                                IO.println("No hay alojamientos en esa localidad");
+                            } else if (!localidadTeclado.equalsIgnoreCase("salir")) { // Pedimos el resto de datos para la reserva.
+                                busquedaTerminada = true;
+                                int anioTeclado = Integer.parseInt(IO.readln("Introduce el año de entrada: "));
+                                int mesTeclado = Integer.parseInt(IO.readln("Introduce el mes de entrada: "));
+                                int diaTeclado = Integer.parseInt(IO.readln("Introduce el día de entrada: "));
+                                LocalDate fechaEntrada = LocalDate.of(anioTeclado, mesTeclado, diaTeclado);
+                                int nochesTeclado = Integer.parseInt(IO.readln("Introduce el número de noches: "));
+                                int huespedesTeclado = Integer.parseInt(IO.readln("Introduce el número de huéspedes: "));
+
+                                // Creamos la reserva temporal para comparar la disponibilidad.
+                                busqueda = new Reserva(nochesTeclado, fechaEntrada, huespedesTeclado, usuarioLogeado);
+
+                                // Validamos si los alojamientos encontrados están disponibles y tienen espacio suficiente.
+                                if ((hayAlojamiento1 && alojamiento1.disponibleYCaben(busqueda)) ||
+                                        (hayAlojamiento2 && alojamiento2.disponibleYCaben(busqueda))) {
+                                    // Mostramos los alojamientos disponibles y con espacio para los huéspedes.
+                                    IO.println("\nHemos encontrado los siguientes alojamientos con disponibilidad:");
+                                    if (hayAlojamiento1 && alojamiento1.disponibleYCaben(busqueda)) {
+                                        libre1 = true;
+                                        IO.println(alojamiento1);
+                                    }
+                                    if (hayAlojamiento2 && alojamiento2.disponibleYCaben(busqueda)) {
+                                        libre2 = true;
+                                        IO.println(alojamiento2);
+                                    }
+                                } else IO.println("\nNo hay alojamientos con disponibilidad en esas fechas.");
+
+                                // Mostramos los alojamientos NO disponibles pero con espacio para los huéspedes.
+                                if ((hayAlojamiento1 && alojamiento1.noDisponiblePeroCaben(busqueda)) ||
+                                        (hayAlojamiento2 && alojamiento2.noDisponiblePeroCaben(busqueda))) {
+                                    IO.println("\nAlojamientos sin disponibilidad en esas fechas:");
+                                    if (hayAlojamiento1 && alojamiento1.cabenHuespedes(busqueda))
+                                        IO.println(alojamiento1);
+                                    if (hayAlojamiento2 && alojamiento2.cabenHuespedes(busqueda))
+                                        IO.println(alojamiento2);
+                                }
+
+                                // Mostramos los alojamientos SIN espacio para los huéspedes.
+                                if ((hayAlojamiento1 && !alojamiento1.cabenHuespedes(busqueda)) ||
+                                        (hayAlojamiento2 && !alojamiento2.cabenHuespedes(busqueda))) {
+                                    IO.println("\nAlojamientos para menos huéspedes de los que buscas:");
+                                    if (hayAlojamiento1 && !alojamiento1.cabenHuespedes(busqueda))
+                                        IO.println(alojamiento1);
+                                    if (hayAlojamiento2 && !alojamiento2.cabenHuespedes(busqueda))
+                                        IO.println(alojamiento2);
+                                }
+
+                                // Si hay alojamientos disponibles, pedimos al usuario seleccionar cuál reserva.
+                                if (libre1 || libre2) {
+                                    String idTeclado;
+                                    do {
+                                        idTeclado = IO.readln("Introduce el ID del alojamiento que deseas" +
+                                                " reservar, o 'salir' para cancelar: ");
+
+                                        if (libre1 && idTeclado.equals(String.valueOf(alojamiento1.getIdentificador()))) {
+                                            completada = new Reserva(busqueda, alojamiento1);
+                                            seleccionada = alojamiento1;
+                                            reservaCompletada = true;
+                                        }
+                                        if (libre2 && idTeclado.equals(String.valueOf(alojamiento2.getIdentificador()))) {
+                                            completada = new Reserva(busqueda, alojamiento2);
+                                            seleccionada = alojamiento2;
+                                            reservaCompletada = true;
+                                        }
+                                    } while (!reservaCompletada && !idTeclado.equalsIgnoreCase("salir"));
+                                }
+
+                                // Si el usuario ha completado la reserva, la guardamos en el usuario y la vivienda.
+                                if (reservaCompletada) {
+
+                                    if (usuarioLogeado.getReserva1() == null) usuarioLogeado.setReserva1(completada);
+                                    else usuarioLogeado.setReserva2(completada);
+
+                                    if (seleccionada.getReserva1() == null) seleccionada.setReserva1(completada);
+                                    else seleccionada.setReserva2(completada);
+
+                                    IO.println("\n¡Reserva completada con éxito!");
+                                    IO.println(completada.pintarReserva());
+                                }
+                            }
+                        }
                         break;
 
                     case 2: // Ver mis reservas
@@ -266,8 +376,8 @@ void main() {
                                 case 4: // cambiar clave
 
                                     do {
-                                        // Primero nos aseguramos de que el usuario logeado sepa su clave paara evitar fallos de seguridad
-                                        claveTecladoCambio = IO.readln("Introduzca su clave actual para cancelar: ");
+                                        // Primero nos aseguramos de que el usuario logeado sepa su clave para evitar fallos de seguridad
+                                        claveTecladoCambio = IO.readln("Introduzca su clave actual o 'salir' para cancelar: ");
 
                                         // Si la clave introducida no coincide con la clave del usuario se le vuelve
                                         // a pedir. Puede escribir salir para cancelar la operación
@@ -357,9 +467,8 @@ void main() {
                         IO.println("Opción inválida.");
                         break;
                 }
-
+                IO.println();
                 Utils.pulsaTeclaContinuar();
-
             } while (opcionUsuario != 6);
         }
 
@@ -371,12 +480,20 @@ void main() {
                 opcionPropietario = Integer.parseInt(IO.readln("Introduce la opción deseada: "));
                 Utils.limpiaPantalla();
 
+                // Variables para acceder fácilmente a la vivienda del propietario y sus reservas.
+                Vivienda miVivienda = null;
+                Reserva miReserva1 = null, miReserva2 = null;
+                if (propietarioLogeado.getVivienda() != null) {
+                    miVivienda = propietarioLogeado.getVivienda();
+                    miReserva1 = miVivienda.getReserva1();
+                    miReserva2 = miVivienda.getReserva2();
+                }
 
                 switch (opcionPropietario) {
                     case 1: // Añadir vivienda
 
                         if (propietarioLogeado.getVivienda() != null) {
-                            IO.println("No es posible registrar otra vivienda porque se ha alcanzado el numero maximo" +
+                            IO.println("No es posible registrar otra vivienda porque se ha alcanzado el numero máximo" +
                                     " de viviendas registradas");
                             break;
                         }
@@ -432,10 +549,10 @@ void main() {
 
                         // Pedimos la direccion y la validamos
                         do {
-                            direccionVivienda = IO.readln("Introduzca la direccion de la vivienda o 'salir' para cancelar: ");
+                            direccionVivienda = IO.readln("Introduzca la dirección de la vivienda o 'salir' para cancelar: ");
 
                             if (!Validators.esDireccionValida(direccionVivienda))
-                                IO.println("La direccion de la vivienda no es valido. Vuelva a intentarlo: ");
+                                IO.println("La dirección de la vivienda no es valido. Vuelva a intentarlo: ");
 
                             if (direccionVivienda.equalsIgnoreCase("salir")) finRegistroVivienda = true;
 
@@ -446,15 +563,15 @@ void main() {
 
 
 
-                        // Pedimos el numero maximo de huespedes y lo validamos
+                        // Pedimos el número máximo de huéspedes y lo validamos
                         do {
-                            respuestaTeclado = IO.readln("Introduzca el numero maximo de huespedes de la vivienda o 'salir' para cancelar: ");
+                            respuestaTeclado = IO.readln("Introduzca el numero máximo de huéspedes de la vivienda o 'salir' para cancelar: ");
 
                             if (respuestaTeclado.equalsIgnoreCase("salir")) finRegistroVivienda = true;
                             else {
                                 numMaxHuespedesVivienda = Integer.parseInt(respuestaTeclado);
                                 if (!Validators.esNumMaxHuespedesValido(numMaxHuespedesVivienda))
-                                    IO.println("El numero maximo de huespedes no es valido. Vuelva a intentarlo: ");
+                                    IO.println("El numero máximo de huéspedes no es valido. Vuelva a intentarlo: ");
 
                             }
 
@@ -518,13 +635,40 @@ void main() {
 
                         break;
                     case 2: // Ver mi vivienda
-                        IO.println(propietarioLogeado.verVivienda());
+                        if (miVivienda == null) { // Vivienda todavía no creada.
+                            IO.println("Debes crear tu vivienda primero.");
+                        } else IO.println(miVivienda);
                         break;
 
                     case 3: // Editar mi vivienda
+                        if (miVivienda == null) { // Vivienda todavía no creada.
+                            IO.println("Debes crear tu vivienda primero.");
+                        }
                         break;
 
                     case 4: // Establecer un periodo de no disponibilidad para mi vivienda
+
+                        if (miVivienda == null) { // Vivienda todavía no creada.
+                            IO.println("Debes crear tu vivienda primero.");
+
+                        } else if (miVivienda.reservasAgotadas()) { // Las dos reservas están ocupadas.
+                            IO.println("Número máximo de reservas alcanzado, no se puede establecer el periodo de no disponibilidad.");
+
+                        } else {
+                            // Pedimos los datos para establecer un periodo de no disponibilidad
+                            int anioTeclado = Integer.parseInt(IO.readln("Introduce el año de inicio: "));
+                            int mesTeclado = Integer.parseInt(IO.readln("Introduce el mes de inicio: "));
+                            int diaTeclado = Integer.parseInt(IO.readln("Introduce el día de inicio: "));
+                            LocalDate fechaEntrada = LocalDate.of(anioTeclado, mesTeclado, diaTeclado);
+                            int nochesTeclado = Integer.parseInt(IO.readln("Introduce el número de noches: "));
+                            Reserva periodoNoDisponibilidad = new Reserva(nochesTeclado, fechaEntrada, miVivienda);
+
+                            // Establecemos el periodo de no disponibilidad
+                            if (propietario1.establecerPeriodoNoDisponibilidad(nochesTeclado, fechaEntrada)) {
+                                IO.println("\nPeriodo de no disponibilidad establecido con éxito:");
+                                IO.println(periodoNoDisponibilidad.pintarReserva());
+                            } else IO.println("\nERROR: el periodo introducido se solapa con una reserva actual.");
+                        }
                         break;
 
                     case 5: // Ver mi perfil
