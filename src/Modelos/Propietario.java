@@ -184,16 +184,26 @@ public class Propietario {
 
     // Metodo que establece un periodo de no disponibilidad en la vivienda del propietario.
     public boolean establecerPeriodoNoDisponibilidad(int numNoches, LocalDate fechaEntrada) {
+        // Si las 2 reservas están ocupadas, devolvemos false.
         if (vivienda.getReserva1() != null && vivienda.getReserva2() != null) return false;
+
         Reserva reservaPeriodoNoDisponibilidad = new Reserva(numNoches, fechaEntrada, vivienda);
+        // Si las 2 reservas están libres, la guardamos en la primera.
+        if (vivienda.getReserva1() == null && vivienda.getReserva2() == null) {
+            vivienda.setReserva1(reservaPeriodoNoDisponibilidad);
+            return true;
+        }
+        // Si solo la primera está libre validamos que no se solape con la segunda.
         if (vivienda.getReserva1() == null && !vivienda.getReserva2().seSolapaCon(reservaPeriodoNoDisponibilidad)) {
             vivienda.setReserva1(reservaPeriodoNoDisponibilidad);
             return true;
         }
+        // Si solo la segunda está libre validamos que no se solape con la primera.
         if (vivienda.getReserva2() == null && !vivienda.getReserva1().seSolapaCon(reservaPeriodoNoDisponibilidad)) {
             vivienda.setReserva2(reservaPeriodoNoDisponibilidad);
             return true;
         }
+        // Si se solapa con ambas devolvemos false.
         return false;
     }
 
@@ -229,6 +239,8 @@ public class Propietario {
                 telefono
         );
     }
+
+    // Metodo que pinta las reservas de la vivienda del propietario.
 
 
 

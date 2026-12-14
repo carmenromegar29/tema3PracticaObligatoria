@@ -90,7 +90,7 @@ public class Vivienda {
 
     // Metodo que devuelve true si la vivienda está disponible.
     public boolean estaDisponible(Reserva reserva) {
-        if (reserva1 != null && reserva2 != null) return true;
+        if (reserva1 == null && reserva2 == null) return true;
         if (reserva1 != null && !reserva1.seSolapaCon(reserva)) return true;
         if (reserva2 != null && !reserva2.seSolapaCon(reserva)) return true;
         return false;
@@ -151,33 +151,27 @@ public class Vivienda {
         return true;
     }
 
-    // Metodo pinta vivienda para el usuario (aún quedan añadir algunas funcionalidades)
-    public String pintaViviendaUsuario() {
+    // Metodo pinta vivienda para el usuario al realizar una búsqueda.
+    public String pintaViviendaUsuario(int noches) {
         return """
-                               /\\
-                              /  \\
-                             /    \\
-                            /      \\
-                           /        \\
-                          /__________\\
-                           |  _  _  |
-                           | |_||_| |
-                           |   __   |
-                           |__|  |__|
             +-------------------------------------------------------+
             | %-53s |
             +------------------+------------------------------------+
+            | ID:              | %-34d |
             | Localidad        | %-34s |
             | Dirección        | %-34s |
             | Máx. huéspedes   | %-34d |
-            | Precio por noche | %-34s |
+            | Precio por noche | %-34.2f€ |
+            | Precio total     | %-34.2f€ |
             +------------------+------------------------------------+
             """.formatted(
                 nombre.toUpperCase(),
+                identificador,
                 localidad,
                 direccion,
                 maxHuespedes,
-                String.format("%.2f €", precioNoche));
+                precioNoche,
+                precioNoche * noches);
 
     }
 
