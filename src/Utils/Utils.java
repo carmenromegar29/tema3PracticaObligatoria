@@ -8,6 +8,7 @@ public class Utils {
     }
 
     public static void pulsaTeclaContinuar() {
+        IO.println("");
         IO.readln("Pulse una tecla para continuar...");
     }
 }
