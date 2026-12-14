@@ -42,7 +42,7 @@ public class Menus {
                         ╔══════════════════════════════════════════════╗
                         ║  - + - + -   MENÚ DE PROPIETARIO   - + - + - ║
                         ║  [1] Añadir vivienda                         ║
-                        ║  [2] Ver mi vivienda                         ║
+                        ║  [2] Ver mi vivienda y sus reservas          ║
                         ║  [3] Editar mi vivienda                      ║
                         ║  [4] Establecer un periodo de no             ║
                         ║      disponibilidad para mi vivienda         ║
