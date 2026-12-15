@@ -10,8 +10,6 @@ public class Reserva {
     // ATRIBUTOS DE INSTANCIA
     private final int ID;
     private final boolean ES_PERIODO_NO_DISPONIBILIDAD;
-    private Usuario usuario;
-    private Vivienda vivienda;
     private String nombreUsuario;
     private String nombreVivienda;
     private int noches;
@@ -27,8 +25,6 @@ public class Reserva {
         reservasCreadas++; // Actualizamos la variable de clase cada vez que se cree una reserva.
         ID = reservasCreadas; // Asignamos al id el valor de reservasCreadas.
         ES_PERIODO_NO_DISPONIBILIDAD = false;
-        this.usuario = usuario;
-        this.vivienda = vivienda;
         nombreUsuario = usuario.getNombre();
         nombreVivienda = vivienda.getNombre();
         this.noches = noches;
@@ -45,7 +41,6 @@ public class Reserva {
         reservasCreadas++; // Actualizamos la variable de clase cada vez que se cree una reserva.
         ID = reservasCreadas; // Asignamos al id el valor de reservasCreadas.
         ES_PERIODO_NO_DISPONIBILIDAD = false;
-        this.usuario = usuario;
         nombreUsuario = usuario.getNombre();
         this.noches = noches;
         fechaReserva = LocalDate.now();
@@ -54,28 +49,11 @@ public class Reserva {
         this.numHuespedes = numHuespedes;
     }
 
-    // CONSTRUCTOR para usuarios al completar la búsqueda de alojamiento.
-    public Reserva(Reserva reserva, Vivienda vivienda) {
-        ID = reserva.ID;
-        ES_PERIODO_NO_DISPONIBILIDAD = false;
-        nombreUsuario = reserva.nombreUsuario;
-        this.vivienda = vivienda;
-        nombreVivienda = vivienda.getNombre();
-        noches = reserva.noches;
-        fechaReserva = reserva.fechaReserva;
-        fechaEntrada = reserva.fechaEntrada;
-        fechaSalida = reserva.fechaSalida;
-        numHuespedes = reserva.numHuespedes;
-        precioNoche = vivienda.getPrecioNoche();
-        precioTotal = precioNoche * noches;
-    }
-
     // CONSTRUCTOR como periodo de no disponibilidad para propietarios.
     public Reserva(int noches, LocalDate fechaEntrada, Vivienda vivienda) {
         reservasCreadas++; // Actualizamos la variable de clase cada vez que se cree una reserva
         ID = reservasCreadas; // Asignamos al id el valor de reservasCreadas.
         ES_PERIODO_NO_DISPONIBILIDAD = true;
-        this.vivienda = vivienda;
         nombreVivienda = vivienda.getNombre();
         this.noches = noches;
         fechaReserva = LocalDate.now();
@@ -87,57 +65,91 @@ public class Reserva {
     public static int getReservasCreadas() {
         return reservasCreadas;
     }
+
     public static void setReservasCreadas(int reservasCreadas) {
         Reserva.reservasCreadas = reservasCreadas;
     }
+
     public int getID() {
         return ID;
     }
+
     public boolean isES_PERIODO_NO_DISPONIBILIDAD() {
         return ES_PERIODO_NO_DISPONIBILIDAD;
     }
+
     public int getNoches() {
         return noches;
     }
+
     public void setNoches(int noches) {
         this.noches = noches;
     }
+
     public LocalDate getFechaReserva() {
         return fechaReserva;
     }
+
     public void setFechaReserva(LocalDate fechaReserva) {
         this.fechaReserva = fechaReserva;
     }
+
     public LocalDate getFechaEntrada() {
         return fechaEntrada;
     }
+
     public void setFechaEntrada(LocalDate fechaEntrada) {
         this.fechaEntrada = fechaEntrada;
     }
+
     public LocalDate getFechaSalida() {
         return fechaSalida;
     }
+
     public void setFechaSalida(LocalDate fechaSalida) {
         this.fechaSalida = fechaSalida;
     }
+
     public int getNumHuespedes() {
         return numHuespedes;
     }
+
     public void setNumHuespedes(int numHuespedes) {
         this.numHuespedes = numHuespedes;
     }
+
     public double getPrecioNoche() {
         return precioNoche;
     }
+
     public void setPrecioNoche(double precioNoche) {
         this.precioNoche = precioNoche;
     }
+
     public double getPrecioTotal() {
         return precioTotal;
     }
+
     public void setPrecioTotal(double precioTotal) {
         this.precioTotal = precioTotal;
     }
+
+    public String getNombreUsuario() {
+        return nombreUsuario;
+    }
+
+    public void setNombreUsuario(String nombreUsuario) {
+        this.nombreUsuario = nombreUsuario;
+    }
+
+    public String getNombreVivienda() {
+        return nombreVivienda;
+    }
+
+    public void setNombreVivienda(String nombreVivienda) {
+        this.nombreVivienda = nombreVivienda;
+    }
+
 
     // OTROS METODOS
 
@@ -152,46 +164,88 @@ public class Reserva {
         setPrecioTotal(precioNoche * noches);
     }
 
-    // toString
-
-
-    @Override
-    public String toString() {
-        return "Reserva{}";
-    }
-
     // Metodo que pinta la reserva.
     public String pintarReserva() {
         if (!ES_PERIODO_NO_DISPONIBILIDAD) return """
-        ╭────────────────────────────────────────────╮
-            ♡ DETALLES DE TU RESERVA con ID: %d ♡
-        ╰────────────────────────────────────────────╯
-        ┌─────────────────┬──────────────────────────┐
-        │ ♡ Usuario       │ %-19s │
-        │ ♡ Vivienda      │ %-19s │
-        │ ♡ Noches        │ %-19s │
-        │ ♡ Realizada el  │ %-19s │
-        │ ♡ Entrada       │ %-19s │
-        │ ♡ Salida        │ %-19s │
-        │ ♡ Huéspedes     │ %-19d │
-        │ ♡ Precio noche  │ %-19.2f │
-        │ ♡ Precio total  │ %-19.2f │
-        ╰───────────────────── ୨୧ ───────────────────╯
-                 ¡Que disfrutes tu estancia! ♡
-        """.formatted(ID, nombreUsuario, nombreVivienda, noches, fechaReserva, fechaEntrada, fechaSalida, numHuespedes, precioNoche, precioTotal);
+                ╭────────────────────────────────────────────╮
+                    ♡ DETALLES DE TU RESERVA con ID: %d ♡
+                ╰────────────────────────────────────────────╯
+                ┌─────────────────┬──────────────────────────┐
+                │ ♡ Usuario       │ %-19s │
+                │ ♡ Vivienda      │ %-19s │
+                │ ♡ Noches        │ %-19s │
+                │ ♡ Realizada el  │ %-19s │
+                │ ♡ Entrada       │ %-19s │
+                │ ♡ Salida        │ %-19s │
+                │ ♡ Huéspedes     │ %-19d │
+                │ ♡ Precio noche  │ %-19.2f │
+                │ ♡ Precio total  │ %-19.2f │
+                ╰───────────────────── ୨୧ ───────────────────╯
+                         ¡Que disfrutes tu estancia! ♡
+                """.formatted(ID, nombreUsuario, nombreVivienda, noches, fechaReserva, fechaEntrada, fechaSalida, numHuespedes, precioNoche, precioTotal);
 
         else return """
-        ╭────────────────────────────────────────────╮
-            ♡ DETALLES DE TU RESERVA con ID: %d ♡
-                 PERIODO DE NO DISPONIBILIDAD
-        ╰────────────────────────────────────────────╯
-        ┌─────────────────┬──────────────────────────┐
-        │ ♡ Vivienda      │ %-19s │
-        │ ♡ Noches        │ %-19s │
-        │ ♡ Realizada el  │ %-19s │
-        │ ♡ Entrada       │ %-19s │
-        │ ♡ Salida        │ %-19s │
-        ╰───────────────────── ୨୧ ───────────────────╯
-        """.formatted(ID, nombreVivienda, noches, fechaReserva, fechaEntrada, fechaSalida);
+                ╭────────────────────────────────────────────╮
+                    ♡ DETALLES DE TU RESERVA con ID: %d ♡
+                         PERIODO DE NO DISPONIBILIDAD
+                ╰────────────────────────────────────────────╯
+                ┌─────────────────┬──────────────────────────┐
+                │ ♡ Vivienda      │ %-19s │
+                │ ♡ Noches        │ %-19s │
+                │ ♡ Realizada el  │ %-19s │
+                │ ♡ Entrada       │ %-19s │
+                │ ♡ Salida        │ %-19s │
+                ╰───────────────────── ୨୧ ───────────────────╯
+                """.formatted(ID, nombreVivienda, noches, fechaReserva, fechaEntrada, fechaSalida);
+    }
+
+    // Metodo que pinta los alojamientos disponibles para esta reserva.
+    public String pintaAlojamientosDisponibles(Vivienda alojamiento1, Vivienda alojamiento2, int noches) {
+        String texto;
+        if ((alojamiento1 != null && alojamiento1.disponibleYCaben(this)) ||
+                (alojamiento2 != null && alojamiento2.disponibleYCaben(this))) {
+            texto = "\nHemos encontrado los siguientes alojamientos con disponibilidad:\n";
+            if (alojamiento1 != null && alojamiento1.disponibleYCaben(this)) {
+                texto += alojamiento1.pintaViviendaUsuario(noches);
+            }
+            if (alojamiento2 != null && alojamiento2.disponibleYCaben(this)) {
+                texto += alojamiento2.pintaViviendaUsuario(noches);
+            }
+        } else texto = "\nNo hay alojamientos con disponibilidad en esas fechas.";
+        return texto;
+    }
+
+    // Metodo que pinta los alojamientos no disponibles pero con espacio para esta reserva.
+    public String pintaAlojamientosNoDisponibles(Vivienda alojamiento1, Vivienda alojamiento2, int noches) {
+        String texto;
+        if ((alojamiento1 != null && alojamiento1.noDisponiblePeroCaben(this)) ||
+                (alojamiento2 != null && alojamiento2.noDisponiblePeroCaben(this))) {
+            texto = "\nAlojamientos sin disponibilidad en esas fechas:\n";
+            if (alojamiento1 != null && alojamiento1.disponibleYCaben(this)) {
+                texto += alojamiento1.pintaViviendaUsuario(noches);
+            }
+            if (alojamiento2 != null && alojamiento2.disponibleYCaben(this)) {
+                texto += alojamiento2.pintaViviendaUsuario(noches);
+            }
+            return texto;
+        }
+        return "";
+    }
+
+    // Metodo que pinta los alojamientos sin espacio para esta reserva.
+    public String pintaAlojamientosSinEspacio(Vivienda alojamiento1, Vivienda alojamiento2, int noches) {
+        String texto;
+        if ((alojamiento1 != null && !alojamiento1.cabenHuespedes(this)) ||
+                (alojamiento2 != null && !alojamiento2.cabenHuespedes(this))) {
+            texto = "\nAlojamientos para menos huéspedes de los que buscas:\n";
+            if (alojamiento1 != null && !alojamiento1.cabenHuespedes(this)) {
+                texto += alojamiento1.pintaViviendaUsuario(noches);
+            }
+            if (alojamiento2 != null && !alojamiento2.cabenHuespedes(this)) {
+                texto += alojamiento2.pintaViviendaUsuario(noches);
+            }
+            return texto;
+        }
+        return "";
     }
 }

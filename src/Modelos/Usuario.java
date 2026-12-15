@@ -88,11 +88,23 @@ public class Usuario {
 
     }
 
-
-    // todo metodo crearReserva;
+    // Metodo que completa una reserva para el usuario.
+    public void completarReserva(Reserva reserva, Vivienda vivienda) {
+        // Asignamos a la reserva el nombre de la vivienda.
+        reserva.setNombreVivienda(vivienda.getNombre());
+        // Guardamos la reserva en el usuario.
+        if (reserva1 == null) this.setReserva1(reserva);
+        else this.setReserva2(reserva);
+        // Guardamos la reserva en la vivienda.
+        if (vivienda.getReserva1() == null) vivienda.setReserva1(reserva);
+        else vivienda.setReserva2(reserva);
+    }
 
     // Metodo para cancelar una reserva.
-    public void cancelarReserva;
+    public void cancelarReserva(int id) {
+        if (reserva1 != null && reserva1.getID() == id) reserva1 = null;
+        if (reserva2 != null && reserva2.getID() == id) reserva2 = null;
+    };
 
     // Metodo para validar si el email y contraseña introducidas son las de un usuario.
     public boolean validarAcceso(String email, String clave) {
