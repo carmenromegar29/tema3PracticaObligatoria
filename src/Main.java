@@ -1,8 +1,5 @@
 import Menus.Menus;
-import Modelos.Propietario;
-import Modelos.Reserva;
-import Modelos.Usuario;
-import Modelos.Vivienda;
+import Modelos.*;
 import Utils.Utils;
 import Validators.Validators;
 
@@ -12,10 +9,10 @@ void main() {
    int opcionMenuPrincipal = 0, opcionEditarUsuario = 0, opcionEditarPropietario = 0, tipoLogin, tipoRegistro, opcionUsuario = 0, opcionPropietario = 0, opcionAdmin = 0;
    Usuario usuario1 = null, usuario2 = null, usuarioLogeado = null;
    Propietario propietario1 = null, propietario2 = null, propietarioLogeado = null;
+   Administrador administrador1 = null, administradorLogeado = null;
    Vivienda viviendaActual = null;
    Reserva reservaActual = null;
    String emailTeclado, nombreTeclado, claveTeclado1, claveTeclado2 = "", claveTecladoCambio, telefonoTeclado, confirmarCambio = "";
-   final String EMAIL_ADMIN = "admin", CLAVE_ADMIN = "admin";
    boolean cambioCompletado = false, finRegistroVivienda = false;
 
    // Damos la opción de arrancar con valores de prueba.
@@ -26,10 +23,14 @@ void main() {
       propietario2 = new Propietario("Juan", "juan@gmail.com", "pass", "123456789");
       propietario1.crearVivienda("Piso en Granada", "Granada", "Calle Las Torres, 31", 5, 40);
       propietario2.crearVivienda("Castillo imperial", "Granada", "C/ der la Piruleta", 12, 150);
+      administrador1 = new Administrador("Carlos", "admin@gmail.com", "admin", "603749461");
       Reserva reserva1 = new Reserva(4, LocalDate.now(), 3, usuario1, propietario1.getVivienda());
       usuario1.setReserva1(reserva1);
       propietario1.getVivienda().setReserva1(reserva1);
    }
+
+   // El administrador es creado por defecto cuando se arranca el programa
+   administrador1 = new Administrador("Carlos", "admin@gmail.com", "admin", "603749461");
 
    // Iniciamos el menú principal.
    do {
@@ -72,7 +73,10 @@ void main() {
             }
 
             // Comparamos el email y contraseña con los datos del administrador.
-            if (emailTeclado.equals(EMAIL_ADMIN) && claveTeclado1.equals(CLAVE_ADMIN)) tipoLogin = 3;
+            if (administrador1 != null && administrador1.validarAcceso(emailTeclado, claveTeclado1)) {
+               administradorLogeado = administrador1;
+               tipoLogin = 3;
+            }
 
             // Si no se introducen email y contraseña correctos.
             if (tipoLogin == 0) {
@@ -246,7 +250,7 @@ void main() {
                   do {
 
                      Utils.limpiaPantalla();
-                     IO.println(Menus.mostrarEditarUsuario()); // Pintamos el menu para elegir la opcion que quiere editar
+                     IO.println(Menus.mostrarEditarPerfil()); // Pintamos el menu para elegir la opcion que quiere editar
                      opcionEditarUsuario = Integer.parseInt(IO.readln("Introduce la opción deseada: "));
 
                      Utils.limpiaPantalla();
@@ -636,13 +640,13 @@ void main() {
 
 
                   break;
-               case 2: // Ver mi vivienda
+               case 2: // Ver mi vivienda y reservas
                   if (miVivienda == null) { // Vivienda todavía no creada.
                      IO.println("Debes crear tu vivienda primero.");
                   } else {
-                     IO.println(miVivienda);
-                     if (miReserva1 != null) IO.println(miReserva1.pintarReserva());
-                     if (miReserva2 != null) IO.println(miReserva2.pintarReserva());
+                     IO.println(propietarioLogeado.verVivienda());
+                     if (miReserva1 != null) IO.println(miReserva1.muestraReserva());
+                     if (miReserva2 != null) IO.println(miReserva2.muestraReserva());
                   }
                   break;
 
@@ -686,7 +690,7 @@ void main() {
                   do {
 
                      Utils.limpiaPantalla();
-                     IO.println(Menus.mostrarEditarPropietario()); // Pintamos el menu para elegir la opcion que quiere editar
+                     IO.println(Menus.mostrarEditarPerfil()); // Pintamos el menu para elegir la opcion que quiere editar
                      opcionEditarPropietario = Integer.parseInt(IO.readln("Introduce la opción deseada: "));
 
                      Utils.limpiaPantalla();
@@ -926,37 +930,141 @@ void main() {
       if (tipoLogin == 3) {
          do {
             Utils.limpiaPantalla();
-            IO.println(Menus.mostrarMenuAdministrador("Carlos"));
+            IO.println(Menus.mostrarMenuAdministrador(administradorLogeado.getNombre()));
             opcionAdmin = Integer.parseInt(IO.readln("Introduce la opción deseada: "));
+            Utils.limpiaPantalla();
 
             switch (opcionAdmin) {
-               case 1:
+               case 1: // Ver todas las viviendas en alquiler
+
+                  // Una vivienda existe solo si existe su propietario y ésta no es null
+                  boolean existeVivienda1 = propietario1 != null && propietario1.getVivienda() != null;
+                  boolean existeVivienda2 = propietario2 != null && propietario2.getVivienda() != null;
+
+                  // Comprobamos que existe algún propietario, si no existe mostramos esa info
+                  if (propietario1 == null && propietario2 == null) {
+                     IO.println("No hay propietarios ni viviendas registradas");
+
+                     // Ahora comprobamos que haya alguna vivienda registrada, si no hay ninguna mostramos esa info
+                  } else if (!existeVivienda1 && !existeVivienda2) {
+                     IO.println("No hay viviendas registradas");
+
+                     // Si existe alguna vivienda la pintamos
+                  } else {
+                     if (existeVivienda1) {
+                        IO.println("""
+                               ===== VIVIENDA #%-2d =====
+                               Propietario #%-2d: %-25s
+                                """.formatted(propietario1.getVivienda().getIdentificador(),
+                                propietario1.getIdentificador(), propietario1.getNombre()));
+
+                        IO.println(propietario1.verVivienda());
+                     }
+                     if (existeVivienda2) {
+                        IO.println("""
+                               ===== VIVIENDA #%-2d =====
+                               Propietario #%-2d: %-25s
+                                """.formatted(propietario2.getVivienda().getIdentificador(),
+                                propietario2.getIdentificador(), propietario2.getNombre()));
+
+                        IO.println(propietario2.verVivienda());
+                     }
+                  }
+
                   break;
 
-               case 2:
+               case 2: // Ver todos los usuarios del sistema
+                  if (propietario1 == null && propietario2 == null && usuario1 == null && usuario2 == null) {
+                     IO.println("No hay usuarios registrados");
+                  } else {
+                     if (propietario1 != null) {
+                        IO.println("""
+                                +-------------------------------------------------------+
+                                |                ♡  PROPIETARIO #%-2d  ♡                  |
+                                %s
+                                """.formatted(propietario1.getIdentificador(), propietario1.pintaPropietarioAdmin()));
+                     }
+                     if (propietario2 != null) {
+                        IO.println("""
+                                +-------------------------------------------------------+
+                                |                ♡  PROPIETARIO #%-2d  ♡                  |
+                                %s
+                                """.formatted(propietario2.getIdentificador(), propietario2.pintaPropietarioAdmin()));
+                     }
+                     if (usuario1 != null) {
+                        IO.println("""
+                                +-------------------------------------------------------+
+                                |                   ♡  USUARIO #%-2d  ♡                   |
+                                %s
+                                """.formatted(usuario1.getIdentificador(), usuario1.pintaUsuarioAdmin()));
+                     }
+                     if (usuario2 != null) {
+                        IO.println("""
+                                +-------------------------------------------------------+
+                                |                   ♡  USUARIO #%-2d  ♡                   |
+                                %s
+                                """.formatted(usuario2.getIdentificador(), usuario2.pintaUsuarioAdmin()));
+                     }
+
+                  }
                   break;
 
-               case 3:
+               case 3: // Ver todas las reservas de viviendas
+                  // Creamos esta bandera para que si después de mirar todas las posibles reservas
+                  // sigue estando a false sabremos que no hay ninguna reserva activa
+                  boolean existenReservas = false;
+
+                  // Vivienda del propietario 1 con sus 2 reservas
+                  if (propietario1 != null && propietario1.getVivienda() != null) {
+                     if (propietario1.getVivienda().getReserva1() != null) {
+                        IO.println(propietario1.getVivienda().getReserva1().muestraReserva());
+                        existenReservas = true;
+                     }
+                     if (propietario1.getVivienda().getReserva2() != null) {
+                        IO.println(propietario1.getVivienda().getReserva2().muestraReserva());
+                        existenReservas = true;
+                     }
+                  }
+
+                  // Vivienda del propietario 2 con sus dos reservas
+                  if (propietario2 != null && propietario2.getVivienda() != null) {
+                     if (propietario2.getVivienda().getReserva1() != null) {
+                        IO.println(propietario2.getVivienda().getReserva1().muestraReserva());
+                        existenReservas = true;
+                     }
+                     if (propietario2.getVivienda().getReserva2() != null) {
+                        IO.println(propietario2.getVivienda().getReserva2().muestraReserva());
+                        existenReservas = true;
+                     }
+                  }
+
+                  // Si después de recorrer todas las reservas no se encontró ninguna se muestra al administrador
+                  if (!existenReservas) {
+                     IO.println("No hay reservas registradas");
+                  }
                   break;
 
-               case 4:
+               case 4: // Cancelar una reserva
                   break;
 
-               case 5:
-                  IO.println("¡Hasta luego %s!".formatted("Carlos"));
-                  Utils.pulsaTeclaContinuar();
+               case 5: // Cerrar sesión
+                  IO.println("¡Hasta luego %s!".formatted(administradorLogeado.getNombre()));
+
                   break;
 
-               case 6:
+               case 6: //
                   IO.println("Apagando el programa...");
                   break;
 
                default:
                   IO.println("Opción inválida.");
-                  Utils.pulsaTeclaContinuar();
+
                   break;
             }
-         } while (opcionUsuario != 5 && opcionUsuario != 6);
+
+            if (opcionAdmin != 6) Utils.pulsaTeclaContinuar();
+
+         } while (opcionAdmin != 5 && opcionAdmin != 6);
       }
 
       // Comienzo del registro de usuario o propietario.

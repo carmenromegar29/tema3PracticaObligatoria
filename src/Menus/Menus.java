@@ -23,7 +23,7 @@ public class Menus {
 
     public static String mostrarMenuUsuario(String nombre) {
         return """
-                        ♡ ¡Bienvenid@ %s!
+                        ♡ ¡Bienvenid@ %s, busque un alojamiento para sus próximas vacaciones! ♡
                         ╔══════════════════════════════════════════════╗
                         ║  - + - + - +   MENÚ DE USUARIO   + - + - + - ║
                         ║  [1] Buscar un alojamiento                   ║
@@ -38,7 +38,7 @@ public class Menus {
 
     public static String mostrarMenuPropietario(String nombre) {
         return """
-                        ♡ ¡Bienvenid@ %s!
+                        ♡ ¡Bienvenid@ %s, gestione sus viviendas en alquiler! ♡
                         ╔══════════════════════════════════════════════╗
                         ║  - + - + -   MENÚ DE PROPIETARIO   - + - + - ║
                         ║  [1] Añadir vivienda                         ║
@@ -55,7 +55,7 @@ public class Menus {
 
     public static String mostrarMenuAdministrador(String nombre) {
         return """
-                        ♡ ¡Bienvenid@ %s!
+                        ♡ ¡Bienvenid@ %s, perfil de administración! ♡
                         ╔══════════════════════════════════════════════╗
                         ║  - + - + -  MENÚ DE ADMINISTRADOR  - + - + - ║
                         ║  [1] Ver todas las viviendas en alquiler     ║
@@ -68,20 +68,7 @@ public class Menus {
                 """.formatted(nombre);
     }
 
-    public static String mostrarEditarUsuario() {
-        return """
-                        ╔══════════════════════════════════════════════╗
-                        ║     - + - + -   EDITAR PERFIL   - + - + -    ║
-                        ║  [1] Cambiar nombre                          ║
-                        ║  [2] Cambiar email                           ║
-                        ║  [3] Cambiar telefono                        ║
-                        ║  [4] Cambiar clave                           ║
-                        ║  [5] Salir                                   ║
-                        ╚══════════════════════════════════════════════╝
-                """;
-    }
-
-    public static String mostrarEditarPropietario() {
+    public static String mostrarEditarPerfil() {
         return """
                         ╔══════════════════════════════════════════════╗
                         ║     - + - + -   EDITAR PERFIL   - + - + -    ║

@@ -161,4 +161,21 @@ public class Usuario {
         );
     }
 
+    public String pintaUsuarioAdmin() {
+        return """
+            +------------------+------------------------------------+
+            | Nombre           | %-34.34s |
+            | Email            | %-34.34s |
+            | Teléfono         | %-34.34s |
+            | Clave            | %-34.34s |
+            +------------------+------------------------------------+
+            
+            """.formatted(
+                nombre,
+                email,
+                telefono,
+                clave
+        );
+    }
+
 }
