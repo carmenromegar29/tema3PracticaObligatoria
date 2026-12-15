@@ -147,7 +147,6 @@ public class Reserva {
 
     // toString
 
-
     @Override
     public String toString() {
         return "Reserva{}";
@@ -186,5 +185,26 @@ public class Reserva {
         │ ♡ Salida        │ %-19s │
         ╰───────────────────── ୨୧ ───────────────────╯
         """.formatted(ID, nombreVivienda, noches, fechaReserva, fechaEntrada, fechaSalida);
+    }
+
+    public String muestraReserva() {
+        return """
+                ╭───────────────────────────────────────────────────────╮
+                          ♡ DETALLES DE LA RESERVA con ID: %d ♡
+                ╰───────────────────────────────────────────────────────╯
+                ┌─────────────────┬─────────────────────────────────────┐
+                │ ♡ Usuario       │ %-35s │
+                │ ♡ Vivienda      │ %-35s │
+                │ ♡ Noches        │ %-35s │
+                │ ♡ Realizada el  │ %-35s │
+                │ ♡ Entrada       │ %-35s │
+                │ ♡ Salida        │ %-35s │
+                │ ♡ Huéspedes     │ %-35d │
+                │ ♡ Precio noche  │ %-35s │
+                │ ♡ Precio total  │ %-35s │
+                ╰───────────────────── ୨୧ ──────────────────────────────╯
+                        
+                """.formatted(ID, nombreUsuario, nombreVivienda, noches, fechaReserva, fechaEntrada, fechaSalida,
+                numHuespedes, String.format("%.2f €", precioNoche), String.format("%.2f €", precioTotal));
     }
 }

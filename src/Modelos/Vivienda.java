@@ -178,16 +178,9 @@ public class Vivienda {
     // Metodo pinta vivienda para el propietario (aún quedan añadir algunas funcionalidades)
     public String pintaViviendaPropietario() {
         return """
-                               /\\
-                              /  \\
-                             /    \\
-                            /      \\
-                           /        \\
-                          /__________\\
-                           |  _  _  |
-                           | |_||_| |
-                           |   __   |
-                           |__|  |__|
+                                     /\\
+                                    /__\\
+                                    |[]|
             +-------------------------------------------------------+
             | %-53s |
             +------------------+------------------------------------+
