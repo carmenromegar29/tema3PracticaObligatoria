@@ -98,6 +98,7 @@ public class Propietario {
         return vivienda.pintaViviendaPropietario();
     }
 
+
     // Metodo que permite al propietario dar de alta una vivienda
     public boolean crearVivienda(String nombre, String localidad, String direccion, int numeroMaxHuespedes, double precioNoche) {
         if (vivienda != null) return false;
@@ -106,10 +107,6 @@ public class Propietario {
         return true;
     }
 
-//    // Metodo que permite editar todos los datos de una vivienda
-//    public boolean editarVivienda() {
-//
-//    }
 
     // Metodo para cambiar el nombre a una vivienda
     public boolean cambiarNombreVivienda(String nuevoNombreVivienda) {
@@ -250,7 +247,23 @@ public class Propietario {
         );
     }
 
-    // Metodo que pinta las reservas de la vivienda del propietario.
+    public String pintaPropietarioAdmin() {
+        return """
+            +------------------+------------------------------------+
+            | Nombre           | %-34.34s |
+            | Email            | %-34.34s |
+            | Teléfono         | %-34.34s |
+            | Clave            | %-34.34s |
+            +------------------+------------------------------------+
+            
+            """.formatted(
+                nombre,
+                email,
+                telefono,
+                clave
+        );
+    }
+
 
 
 
