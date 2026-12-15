@@ -71,6 +71,16 @@ public class Propietario {
 
     // OTROS MÉTODOS
 
+    // Metodo para cancelar una reserva.
+    public void cancelarReserva(int id) {
+        if (vivienda != null) vivienda.cancelarReserva(id);
+    };
+
+    // Metodo que devuelve true si se le pasa el id de la vivienda del propietario.
+    public boolean viviendaTieneId(String id) {
+        return (vivienda != null && String.valueOf(vivienda.getIdentificador()).equals(id));
+    }
+
     // Metodo para validar si el email y contraseña introducidas son las de un propietario.
     public boolean validarAcceso(String email, String clave) {
         return email.equalsIgnoreCase(this.email) && clave.equals(this.clave);
