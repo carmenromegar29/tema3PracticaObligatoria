@@ -110,12 +110,16 @@ void main() {
                 opcionUsuario = Integer.parseInt(IO.readln("Introduce la opción deseada: "));
                 Utils.limpiaPantalla();
 
+                // Variables para acceder fácilmente a las reservas del usuario.
+                Reserva miReserva1 = usuarioLogeado.getReserva1(), miReserva2 = usuarioLogeado.getReserva2();
+
                 switch (opcionUsuario) {
+
                     case 1: // Buscar un alojamiento
                         boolean busquedaTerminada = false, reservaCompletada = false;;
                         String localidadTeclado = "";
 
-                        if (usuarioLogeado.getReserva1() != null && usuarioLogeado.getReserva2() != null) {
+                        if (miReserva1 != null && miReserva2 != null) {
                             IO.println("Número máximo de reservas alcanzado, no puedes hacer más.");
                             busquedaTerminada = true;
                         }
@@ -213,12 +217,12 @@ void main() {
                                     } while (!reservaCompletada && !idTeclado.equalsIgnoreCase("salir"));
                                 }
 
-                                // Si el usuario ha completado la reserva, la guardamos en el usuario y la vivienda.
+                                // Si el usuario ha completado la reserva...
                                 if (reservaCompletada) {
-
-                                    if (usuarioLogeado.getReserva1() == null) usuarioLogeado.setReserva1(completada);
+                                    // La guardamos en el usuario
+                                    if (miReserva1 == null) usuarioLogeado.setReserva1(completada);
                                     else usuarioLogeado.setReserva2(completada);
-
+                                    // Y en la vivienda.
                                     if (seleccionada.getReserva1() == null) seleccionada.setReserva1(completada);
                                     else seleccionada.setReserva2(completada);
 
@@ -230,10 +234,49 @@ void main() {
                         break;
 
                     case 2: // Ver mis reservas
-                        IO.println(usuarioLogeado.verReservas());
+                        if (miReserva1 == null && miReserva2 == null) {
+                            IO.println("Todavía no has hecho ninguna reserva.");
+                        } else IO.println(usuarioLogeado.verReservas());
                         break;
 
                     case 3: // todo Cancelar una reserva
+                        if (miReserva1 == null && miReserva2 == null) {
+                            IO.println("Todavía no has hecho ninguna reserva.");
+                        } else {
+                            IO.println(usuarioLogeado.verReservas());
+
+                            boolean cancelacionSeleccionada = false;
+                            String idTeclado;
+                            Reserva reservaACancelar = null;
+                            int numReserva = 0;
+                            do {
+                                idTeclado = IO.readln("Introduce el ID de la reserva que deseas" +
+                                  " cancelar, o 'salir' para volver al menú: ");
+
+                                if (miReserva1 != null && idTeclado.equals(String.valueOf(miReserva1.getID()))) {
+                                    reservaACancelar = miReserva1;
+                                    numReserva = 1;
+                                    cancelacionSeleccionada = true;
+                                }
+                                if (miReserva2 != null && idTeclado.equals(String.valueOf(miReserva2.getID()))) {
+                                    reservaACancelar = miReserva2;
+                                    numReserva = 2;
+                                    cancelacionSeleccionada = true;
+                                }
+                            } while (!cancelacionSeleccionada && !idTeclado.equalsIgnoreCase("salir"));
+
+                            // Pedimos confirmación para cancelar la reserva.
+                            if (cancelacionSeleccionada) {
+                                String respuesta = IO.readln("¿Estás seguro de que quieres cancelar " +
+                                  "la reserva %d? (s/n): ".formatted(reservaACancelar.getID()));
+                                if (respuesta.equalsIgnoreCase("s")) {
+                                    if (numReserva == 1) usuarioLogeado.setReserva1(null);
+                                    if (numReserva == 2) usuarioLogeado.setReserva2(null);
+
+                                    IO.println("\n¡Reserva cancelada con éxito!");
+                                } else IO.println("\nOperación abortada.");
+                            }
+                        }
                         break;
 
                     case 4: // Ver mi perfil

@@ -10,6 +10,8 @@ public class Reserva {
     // ATRIBUTOS DE INSTANCIA
     private final int ID;
     private final boolean ES_PERIODO_NO_DISPONIBILIDAD;
+    private Usuario usuario;
+    private Vivienda vivienda;
     private String nombreUsuario;
     private String nombreVivienda;
     private int noches;
@@ -25,6 +27,8 @@ public class Reserva {
         reservasCreadas++; // Actualizamos la variable de clase cada vez que se cree una reserva.
         ID = reservasCreadas; // Asignamos al id el valor de reservasCreadas.
         ES_PERIODO_NO_DISPONIBILIDAD = false;
+        this.usuario = usuario;
+        this.vivienda = vivienda;
         nombreUsuario = usuario.getNombre();
         nombreVivienda = vivienda.getNombre();
         this.noches = noches;
@@ -41,6 +45,7 @@ public class Reserva {
         reservasCreadas++; // Actualizamos la variable de clase cada vez que se cree una reserva.
         ID = reservasCreadas; // Asignamos al id el valor de reservasCreadas.
         ES_PERIODO_NO_DISPONIBILIDAD = false;
+        this.usuario = usuario;
         nombreUsuario = usuario.getNombre();
         this.noches = noches;
         fechaReserva = LocalDate.now();
@@ -54,6 +59,7 @@ public class Reserva {
         ID = reserva.ID;
         ES_PERIODO_NO_DISPONIBILIDAD = false;
         nombreUsuario = reserva.nombreUsuario;
+        this.vivienda = vivienda;
         nombreVivienda = vivienda.getNombre();
         noches = reserva.noches;
         fechaReserva = reserva.fechaReserva;
@@ -69,6 +75,7 @@ public class Reserva {
         reservasCreadas++; // Actualizamos la variable de clase cada vez que se cree una reserva
         ID = reservasCreadas; // Asignamos al id el valor de reservasCreadas.
         ES_PERIODO_NO_DISPONIBILIDAD = true;
+        this.vivienda = vivienda;
         nombreVivienda = vivienda.getNombre();
         this.noches = noches;
         fechaReserva = LocalDate.now();

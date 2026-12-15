@@ -90,7 +90,9 @@ public class Usuario {
 
 
     // todo metodo crearReserva;
-    // todo metodo cancelarReserva;
+
+    // Metodo para cancelar una reserva.
+    public void cancelarReserva;
 
     // Metodo para validar si el email y contraseña introducidas son las de un usuario.
     public boolean validarAcceso(String email, String clave) {
