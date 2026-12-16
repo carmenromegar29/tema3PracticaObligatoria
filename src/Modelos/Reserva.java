@@ -215,7 +215,6 @@ public class Reserva {
                 │ ♡ Precio noche  │ %-35s │
                 │ ♡ Precio total  │ %-35s │
                 ╰───────────────────── ୨୧ ──────────────────────────────╯
-                        
                 """.formatted(ID, nombreUsuario, nombreVivienda, noches, fechaReserva, fechaEntrada, fechaSalida,
                 numHuespedes, String.format("%.2f €", precioNoche), String.format("%.2f €", precioTotal));
     }

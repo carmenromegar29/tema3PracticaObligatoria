@@ -77,6 +77,43 @@ public class Administrador {
         return email.equalsIgnoreCase(this.email) && clave.equals(this.clave);
     }
 
+    // Metodo que devuelve true si existen reservas registradas en el sistema.
+    public boolean existenReservas(Propietario propietario1, Propietario propietario2) {
+        if (propietario1 != null && propietario1.getVivienda() != null) {
+            if (propietario1.getVivienda().getReserva1() != null) return true;
+            if (propietario1.getVivienda().getReserva2() != null) return true;
+        }
+        if (propietario2 != null && propietario2.getVivienda() != null) {
+            if (propietario2.getVivienda().getReserva1() != null) return true;
+            if (propietario2.getVivienda().getReserva2() != null) return true;
+        }
+        return false;
+    }
+
+    // Metodo que devuelve las reservas guardadas en el sistema.
+    public String pintaReservasExistentes(Propietario propietario1, Propietario propietario2) {
+        if (!existenReservas(propietario1, propietario2)) return "No hay reservas registradas.";
+
+        String pintaReservas = "";
+
+        if (propietario1 != null && propietario1.getVivienda() != null) {
+            if (propietario1.getVivienda().getReserva1() != null) {
+                pintaReservas += propietario1.getVivienda().getReserva1().muestraReserva();
+            }
+            if (propietario1.getVivienda().getReserva2() != null) {
+                pintaReservas += propietario1.getVivienda().getReserva2().muestraReserva();
+            }
+        }
+        if (propietario2 != null && propietario2.getVivienda() != null) {
+            if (propietario2.getVivienda().getReserva1() != null) {
+                pintaReservas += propietario2.getVivienda().getReserva1().muestraReserva();
+            }
+            if (propietario2.getVivienda().getReserva2() != null) {
+                pintaReservas += propietario2.getVivienda().getReserva2().muestraReserva();
+            }
+        }
+        return pintaReservas;
+    }
 
 
     // Metodo toString
