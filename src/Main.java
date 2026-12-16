@@ -6,7 +6,8 @@ import Validators.Validators;
 void main() {
 
     // DECLARACIÓN DE VARIABLES
-    int opcionMenuPrincipal = 0, opcionEditarUsuario = 0, opcionEditarPropietario = 0, tipoLogin, tipoRegistro, opcionUsuario = 0, opcionPropietario = 0, opcionAdmin = 0;
+    int opcionMenuPrincipal = 0, opcionEditarUsuario = 0, opcionEditarPropietario = 0, tipoLogin, tipoRegistro,
+            opcionUsuario = 0, opcionEditarVivienda = 0, opcionPropietario = 0, opcionAdmin = 0;
     Usuario usuario1 = null, usuario2 = null, usuarioLogeado = null;
     Propietario propietario1 = null, propietario2 = null, propietarioLogeado = null;
     Administrador administrador1 = null, administradorLogeado = null;
@@ -633,7 +634,247 @@ void main() {
                     case 3: // Editar mi vivienda
                         if (miVivienda == null) { // Vivienda todavía no creada.
                             IO.println("Debes crear tu vivienda primero.");
+                            break;
                         }
+
+                        do {
+
+                            Utils.limpiaPantalla();
+                            IO.println(Menus.mostrarEditarVivienda()); // Pintamos el menu para elegir la opcion que quiere editar
+                            opcionEditarVivienda = Integer.parseInt(IO.readln("Introduce la opción deseada: "));
+
+                            Utils.limpiaPantalla();
+                            cambioCompletado = false;
+
+                            switch (opcionEditarVivienda) {
+                                case 1: // Cambiar nombre de la vivienda
+                                    String nuevoNombreVivienda;
+                                    do {
+                                        nuevoNombreVivienda = IO.readln("Introduce el nuevo nombre o 'salir' para cancelar: ");
+                                        if (nuevoNombreVivienda.equalsIgnoreCase("salir")) cambioCompletado = true;
+                                        else {
+                                            String nombreAnterior = propietarioLogeado.getVivienda().getNombre();
+
+                                            if (!propietarioLogeado.cambiarNombreVivienda(nuevoNombreVivienda)) {
+                                                IO.println("El nombre no es válido, vuelva a intentarlo");
+                                            } else {
+                                                IO.println("""
+                                                        Nombre anterior: %s
+                                                        Nombre actual: %s
+                                                        
+                                                        """.formatted(nombreAnterior, nuevoNombreVivienda));
+
+                                                do {
+                                                    confirmarCambio = IO.readln("¿Está seguro de que quiere realizar el cambio? (s/n) ");
+
+                                                    if (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"))
+                                                        IO.println("Respuesta no válida");
+
+                                                } while (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"));
+
+                                                if (confirmarCambio.equalsIgnoreCase("s")) {
+                                                    IO.println("Nombre cambiado con éxito");
+                                                }
+
+                                                if (confirmarCambio.equalsIgnoreCase("n")) {
+                                                    propietarioLogeado.getVivienda().setNombre(nombreAnterior);
+                                                    IO.println("Cambio cancelado");
+                                                }
+
+                                                cambioCompletado = true;
+                                            }
+                                        }
+
+                                    } while (!cambioCompletado);
+                                    break;
+
+                                case 2: // Cambiar la localidad de la vivienda
+                                    String nuevaLocalidadVivienda;
+                                    do {
+                                        nuevaLocalidadVivienda = IO.readln("Introduce la nueva localidad o 'salir' para cancelar: ");
+                                        if (nuevaLocalidadVivienda.equalsIgnoreCase("salir")) cambioCompletado = true;
+                                        else {
+                                            String localidadAnterior = propietarioLogeado.getVivienda().getLocalidad();
+
+                                            if (!propietarioLogeado.cambiarLocalidadVivienda(nuevaLocalidadVivienda)) {
+                                                IO.println("La localidad no es válida, vuelva a intentarlo");
+                                            } else {
+                                                IO.println("""
+                                                        Localidad anterior: %s
+                                                        Localidad actual: %s
+                                                        
+                                                        """.formatted(localidadAnterior, nuevaLocalidadVivienda));
+
+                                                do {
+                                                    confirmarCambio = IO.readln("¿Está seguro de que quiere realizar el cambio? (s/n) ");
+
+                                                    if (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"))
+                                                        IO.println("Respuesta no válida");
+
+                                                } while (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"));
+
+                                                if (confirmarCambio.equalsIgnoreCase("s")) {
+                                                    IO.println("Email cambiado con éxito");
+                                                }
+
+                                                if (confirmarCambio.equalsIgnoreCase("n")) {
+                                                    propietarioLogeado.getVivienda().setLocalidad(localidadAnterior);
+                                                    IO.println("Cambio cancelado");
+                                                }
+
+                                                cambioCompletado = true;
+                                            }
+                                        }
+
+                                    } while (!cambioCompletado);
+
+                                    break;
+
+                                case 3: // Cambiar dirección
+                                    String nuevaDireccionVivienda;
+                                    do {
+                                        nuevaDireccionVivienda = IO.readln("Introduce la nueva direccion o 'salir' para cancelar: ");
+                                        if (nuevaDireccionVivienda.equalsIgnoreCase("salir")) cambioCompletado = true;
+                                        else {
+                                            String direccionAnterior = propietarioLogeado.getVivienda().getDireccion();
+
+                                            if (!propietarioLogeado.cambiarDireccionVivienda(nuevaDireccionVivienda)) {
+                                                IO.println("La direccion no es válida, vuelva a intentarlo");
+                                            } else {
+                                                IO.println("""
+                                                        Direccion anterior: %s
+                                                        Direccion actual: %s
+                                                        
+                                                        """.formatted(direccionAnterior, nuevaDireccionVivienda));
+
+                                                do {
+                                                    confirmarCambio = IO.readln("¿Está seguro de que quiere realizar el cambio? (s/n) ");
+
+                                                    if (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"))
+                                                        IO.println("Respuesta no válida");
+
+                                                } while (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"));
+
+                                                if (confirmarCambio.equalsIgnoreCase("s")) {
+                                                    IO.println("Direccion cambiada con éxito");
+                                                }
+
+                                                if (confirmarCambio.equalsIgnoreCase("n")) {
+                                                    propietarioLogeado.getVivienda().setDireccion(direccionAnterior);
+                                                    IO.println("Cambio cancelado");
+                                                }
+
+                                                cambioCompletado = true;
+                                            }
+                                        }
+
+                                    } while (!cambioCompletado);
+
+                                    break;
+
+                                case 4: // Cambiar número máximo de huéspedes
+
+                                    int nuevoNumeroMaxHuespedes;
+                                    String respuestaUsuario;
+                                    do {
+                                        respuestaUsuario = IO.readln("Introduce el nuevo numero maximo de huespedes o 'salir' para cancelar: ");
+                                        if (respuestaUsuario.equalsIgnoreCase("salir")) cambioCompletado = true;
+                                        else {
+                                            nuevoNumeroMaxHuespedes = Integer.parseInt(respuestaUsuario);
+
+                                            int numMaxHuespedesAnterior = propietarioLogeado.getVivienda().getMaxHuespedes();
+
+                                            if (!propietarioLogeado.cambiarNumMaxHuespedesVivienda(nuevoNumeroMaxHuespedes)) {
+                                                IO.println("El numero de huespedes no es válido, vuelva a intentarlo");
+                                            } else {
+                                                IO.println("""
+                                                        Numero de huespedes anterior: %s
+                                                        Numero de huespedes actual: %s
+                                                        
+                                                        """.formatted(numMaxHuespedesAnterior, nuevoNumeroMaxHuespedes));
+
+                                                do {
+                                                    confirmarCambio = IO.readln("¿Está seguro de que quiere realizar el cambio? (s/n) ");
+
+                                                    if (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"))
+                                                        IO.println("Respuesta no válida");
+
+                                                } while (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"));
+
+                                                if (confirmarCambio.equalsIgnoreCase("s")) {
+                                                    IO.println("Numero maximo de huespedes cambiado con éxito");
+                                                }
+
+                                                if (confirmarCambio.equalsIgnoreCase("n")) {
+                                                    propietarioLogeado.getVivienda().setMaxHuespedes(numMaxHuespedesAnterior);
+                                                    IO.println("Cambio cancelado");
+                                                }
+
+                                                cambioCompletado = true;
+                                            }
+                                        }
+
+                                    } while (!cambioCompletado);
+
+                                    break;
+                                case 5: // Cambiar precio por noche
+                                    double nuevoPrecioNoche;
+
+                                    do {
+                                        respuestaUsuario = IO.readln("Introduce el nuevo precio por noche o 'salir' para cancelar: ");
+                                        if (respuestaUsuario.equalsIgnoreCase("salir")) cambioCompletado = true;
+                                        else {
+                                            nuevoPrecioNoche = Double.parseDouble(respuestaUsuario);
+
+                                            double precioNocheAnterior = propietarioLogeado.getVivienda().getPrecioNoche();
+
+                                            if (!propietarioLogeado.cambiarPrecioNocheVivienda(nuevoPrecioNoche)) {
+                                                IO.println("El precio no es válido, vuelva a intentarlo");
+                                            } else {
+                                                IO.println("""
+                                                        Precio anterior: %s
+                                                        Precio actual: %s
+                                                        
+                                                        """.formatted(precioNocheAnterior, nuevoPrecioNoche));
+
+                                                do {
+                                                    confirmarCambio = IO.readln("¿Está seguro de que quiere realizar el cambio? (s/n) ");
+
+                                                    if (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"))
+                                                        IO.println("Respuesta no válida");
+
+                                                } while (!confirmarCambio.equalsIgnoreCase("s") && !confirmarCambio.equalsIgnoreCase("n"));
+
+                                                if (confirmarCambio.equalsIgnoreCase("s")) {
+                                                    IO.println("Precio por noche cambiado con éxito");
+                                                }
+
+                                                if (confirmarCambio.equalsIgnoreCase("n")) {
+                                                    propietarioLogeado.getVivienda().setPrecioNoche(precioNocheAnterior);
+                                                    IO.println("Cambio cancelado");
+                                                }
+
+                                                cambioCompletado = true;
+                                            }
+                                        }
+
+                                    } while (!cambioCompletado);
+                                    break;
+
+                                case 6: // Salir
+                                    break;
+
+                                default:
+                                    IO.println("Opcion no válida");
+                                    break;
+
+                            }
+
+                            if (opcionEditarVivienda != 6) Utils.pulsaTeclaContinuar();
+
+                        } while (opcionEditarVivienda != 6);
+
+
                         break;
 
                     case 4: // Establecer un periodo de no disponibilidad para mi vivienda
