@@ -80,4 +80,18 @@ public class Menus {
                         ╚══════════════════════════════════════════════╝
                 """;
     }
+
+    public static String mostrarEditarVivienda() {
+        return """
+                        ╔══════════════════════════════════════════════╗
+                        ║   - + - + -   EDITAR VIVIENDA   - + - + -    ║
+                        ║  [1] Cambiar nombre                          ║
+                        ║  [2] Cambiar localidad                       ║
+                        ║  [3] Cambiar dirección                       ║
+                        ║  [4] Cambiar número máximo de huéspedes      ║
+                        ║  [5] Cambiar precio por noche                ║
+                        ║  [6] Salir                                   ║
+                        ╚══════════════════════════════════════════════╝
+                """;
+    }
 }

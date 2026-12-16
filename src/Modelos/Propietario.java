@@ -112,40 +112,35 @@ public class Propietario {
     public boolean cambiarNombreVivienda(String nuevoNombreVivienda) {
         if (vivienda == null) return false;
 
-        vivienda.cambiarNombre(nuevoNombreVivienda);
-        return true;
+        return vivienda.cambiarNombre(nuevoNombreVivienda);
     }
 
     // Metodo para cambiar la localidad a una vivienda
     public boolean cambiarLocalidadVivienda(String nuevaLocalidadVivienda) {
         if (vivienda == null) return false;
 
-        vivienda.cambiarLocalidad(nuevaLocalidadVivienda);
-        return true;
+        return vivienda.cambiarLocalidad(nuevaLocalidadVivienda);
     }
 
     // Metodo para cambiar la direccion a una vivienda
     public boolean cambiarDireccionVivienda(String nuevaDireccionVivienda) {
         if (vivienda == null) return false;
 
-        vivienda.cambiarDireccion(nuevaDireccionVivienda);
-        return true;
+        return vivienda.cambiarDireccion(nuevaDireccionVivienda);
     }
 
     // Metodo para cambiar el número máximo de huéspedes a una vivienda
     public boolean cambiarNumMaxHuespedesVivienda(int nuevoNumMaxHuspedesVivienda) {
         if (vivienda == null) return false;
 
-        vivienda.cambiarNumMaxHuespedes(nuevoNumMaxHuspedesVivienda);
-        return true;
+        return vivienda.cambiarNumMaxHuespedes(nuevoNumMaxHuspedesVivienda);
     }
 
     // Metodo para cambiar el precio por noche a una vivienda
     public boolean cambiarPrecioNocheVivienda(double nuevoPrecioNocheVivienda) {
         if (vivienda == null) return false;
 
-        vivienda.cambiarPrecioNoche(nuevoPrecioNocheVivienda);
-        return true;
+        return vivienda.cambiarPrecioNoche(nuevoPrecioNocheVivienda);
     }
 
     // Metodo para cambiar el nombre a un propietario
