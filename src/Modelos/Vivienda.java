@@ -85,9 +85,6 @@ public class Vivienda {
 
     // OTROS METODOS
 
-    // Metodo que sirve para ver las reservas de una vivienda
-    // todo public String verReservas();
-
     // Metodo para cancelar una reserva.
     public void cancelarReserva(int id) {
         if (reserva1 != null && reserva1.getID() == id) reserva1 = null;
