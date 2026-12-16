@@ -148,11 +148,6 @@ public class Propietario {
         return true;
     }
 
-    // todo metodo verReservas
-    // todo metodo disponibilidad
-    // todo metodo noDisponibilidad
-    // todo metodo establecerPeriodoNoDisponible
-
     // Metodo para cambiar el nombre a un propietario
     public boolean cambiarNombre(String nuevoNombrePropietario) {
         if (nombre == null) return false;
