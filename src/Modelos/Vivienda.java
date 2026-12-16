@@ -167,8 +167,8 @@ public class Vivienda {
             | Localidad        | %-34s |
             | Dirección        | %-34s |
             | Máx. huéspedes   | %-34d |
-            | Precio por noche | %-34.2f€ |
-            | Precio total     | %-34.2f€ |
+            | Precio por noche | %-34s |
+            | Precio total     | %-34s |
             +------------------+------------------------------------+
             """.formatted(
                 nombre.toUpperCase(),
@@ -176,8 +176,8 @@ public class Vivienda {
                 localidad,
                 direccion,
                 maxHuespedes,
-                precioNoche,
-                precioNoche * noches);
+                String.format("%.2f €", precioNoche),
+                String.format("%.2f €", precioNoche * noches));
 
     }
 
