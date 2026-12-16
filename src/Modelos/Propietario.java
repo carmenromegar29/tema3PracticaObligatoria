@@ -234,10 +234,10 @@ public class Propietario {
             +-------------------------------------------------------+
             |              ♡  PERFIL DE PROPIETARIO  ♡              |
             +------------------+------------------------------------+
-            | Nombre           | %-34.34s |
+            | Nombre           | %-34s |
             | Identificador    | %-34d |
-            | Email            | %-34.34s |
-            | Teléfono         | %-34.34s |
+            | Email            | %-34s |
+            | Teléfono         | %-34s |
             +------------------+------------------------------------+
             """.formatted(
                 nombre,
@@ -250,10 +250,10 @@ public class Propietario {
     public String pintaPropietarioAdmin() {
         return """
             +------------------+------------------------------------+
-            | Nombre           | %-34.34s |
-            | Email            | %-34.34s |
-            | Teléfono         | %-34.34s |
-            | Clave            | %-34.34s |
+            | Nombre           | %-34s |
+            | Email            | %-34s |
+            | Teléfono         | %-34s |
+            | Clave            | %-34s |
             +------------------+------------------------------------+
             
             """.formatted(

@@ -171,18 +171,19 @@ public class Reserva {
                     ♡ DETALLES DE TU RESERVA con ID: %d ♡
                 ╰────────────────────────────────────────────╯
                 ┌─────────────────┬──────────────────────────┐
-                │ ♡ Usuario       │ %-19s │
-                │ ♡ Vivienda      │ %-19s │
-                │ ♡ Noches        │ %-19s │
-                │ ♡ Realizada el  │ %-19s │
-                │ ♡ Entrada       │ %-19s │
-                │ ♡ Salida        │ %-19s │
-                │ ♡ Huéspedes     │ %-19d │
-                │ ♡ Precio noche  │ %-19.2f │
-                │ ♡ Precio total  │ %-19.2f │
+                │ ♡ Usuario       │ %-19s      │
+                │ ♡ Vivienda      │ %-19s      │
+                │ ♡ Noches        │ %-19s      │
+                │ ♡ Realizada el  │ %-19s      │
+                │ ♡ Entrada       │ %-19s      │
+                │ ♡ Salida        │ %-19s      │
+                │ ♡ Huéspedes     │ %-19d      │
+                │ ♡ Precio noche  │ %-19s      │
+                │ ♡ Precio total  │ %-19s      │
                 ╰───────────────────── ୨୧ ───────────────────╯
                          ¡Que disfrutes tu estancia! ♡
-                """.formatted(ID, nombreUsuario, nombreVivienda, noches, fechaReserva, fechaEntrada, fechaSalida, numHuespedes, precioNoche, precioTotal);
+                """.formatted(ID, nombreUsuario, nombreVivienda, noches, fechaReserva, fechaEntrada, fechaSalida, numHuespedes,
+                String.format("%.2f €", precioNoche), String.format("%.2f €", precioTotal));
 
         else return """
                 ╭────────────────────────────────────────────╮
@@ -190,11 +191,11 @@ public class Reserva {
                          PERIODO DE NO DISPONIBILIDAD
                 ╰────────────────────────────────────────────╯
                 ┌─────────────────┬──────────────────────────┐
-                │ ♡ Vivienda      │ %-19s │
-                │ ♡ Noches        │ %-19s │
-                │ ♡ Realizada el  │ %-19s │
-                │ ♡ Entrada       │ %-19s │
-                │ ♡ Salida        │ %-19s │
+                │ ♡ Vivienda      │ %-19s      │
+                │ ♡ Noches        │ %-19s      │
+                │ ♡ Realizada el  │ %-19s      │
+                │ ♡ Entrada       │ %-19s      │
+                │ ♡ Salida        │ %-19s      │
                 ╰───────────────────── ୨୧ ───────────────────╯
                 """.formatted(ID, nombreVivienda, noches, fechaReserva, fechaEntrada, fechaSalida);
     }
@@ -205,15 +206,15 @@ public class Reserva {
                           ♡ DETALLES DE LA RESERVA con ID: %d ♡
                 ╰───────────────────────────────────────────────────────╯
                 ┌─────────────────┬─────────────────────────────────────┐
-                │ ♡ Usuario       │ %-35s │
-                │ ♡ Vivienda      │ %-35s │
-                │ ♡ Noches        │ %-35s │
-                │ ♡ Realizada el  │ %-35s │
-                │ ♡ Entrada       │ %-35s │
-                │ ♡ Salida        │ %-35s │
-                │ ♡ Huéspedes     │ %-35d │
-                │ ♡ Precio noche  │ %-35s │
-                │ ♡ Precio total  │ %-35s │
+                │ ♡ Usuario       │ %-35s       │
+                │ ♡ Vivienda      │ %-35s       │
+                │ ♡ Noches        │ %-35s       │
+                │ ♡ Realizada el  │ %-35s       │
+                │ ♡ Entrada       │ %-35s       │
+                │ ♡ Salida        │ %-35s       │
+                │ ♡ Huéspedes     │ %-35d       │
+                │ ♡ Precio noche  │ %-35s       │
+                │ ♡ Precio total  │ %-35s       │
                 ╰───────────────────── ୨୧ ──────────────────────────────╯
                 """.formatted(ID, nombreUsuario, nombreVivienda, noches, fechaReserva, fechaEntrada, fechaSalida,
                 numHuespedes, String.format("%.2f €", precioNoche), String.format("%.2f €", precioTotal));

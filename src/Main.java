@@ -593,18 +593,18 @@ void main() {
                                              ♡ RESUMEN DE TU VIVIENDA ♡
                                 ╰──────────────────────────────────────────────────╯
                                 ┌─────────────────┬────────────────────────────────┐
-                                │ ♡ Nombre        │ %-30.30s │
-                                │ ♡ Localidad     │ %-30.30s │
-                                │ ♡ Dirección     │ %-30.30s │
+                                │ ♡ Nombre        │ %-30s │
+                                │ ♡ Localidad     │ %-30s │
+                                │ ♡ Dirección     │ %-30s │
                                 │ ♡ Huéspedes     │ %-30d │
-                                │ ♡ Precio noche  │ %-28.2f € │
+                                │ ♡ Precio noche  │ %-30s │
                                 ╰─────────────────────── ୨୧ ───────────────────────╯
                                 """.formatted(
                                 nombreVivienda,
                                 localidadVivienda,
                                 direccionVivienda,
                                 numMaxHuespedesVivienda,
-                                precioNocheVivienda));
+                                String.format("%.2f €", precioNocheVivienda)));
 
                         // Pedimos confirmacion para crear la vivienda
                         respuestaTeclado = IO.readln("♡ ¿Guardar vivienda? (s/n): ");
