@@ -158,8 +158,9 @@ public class Reserva {
         return !fechaEntrada.isAfter(reserva.getFechaSalida()) && !fechaSalida.isBefore(reserva.getFechaEntrada());
     }
 
-    // Metodo que asigna el precio por noche y total a la reserva, pasándole la vivienda sobre la que se hace.
-    public void asignarPrecio(Vivienda vivienda) {
+    // Metodo que asigna una vivienda y su precio por noche y total a la reserva, pasándole la vivienda sobre la que se hace.
+    public void asignarVivienda(Vivienda vivienda) {
+        setNombreVivienda(vivienda.getNombre());
         setPrecioNoche(vivienda.getPrecioNoche());
         setPrecioTotal(precioNoche * noches);
     }

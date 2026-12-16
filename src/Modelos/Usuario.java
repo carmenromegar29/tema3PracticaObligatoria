@@ -90,8 +90,8 @@ public class Usuario {
 
     // Metodo que completa una reserva para el usuario.
     public void completarReserva(Reserva reserva, Vivienda vivienda) {
-        // Asignamos a la reserva el nombre de la vivienda.
-        reserva.setNombreVivienda(vivienda.getNombre());
+        // Asignamos a la reserva el nombre y precio de la vivienda.
+        reserva.asignarVivienda(vivienda);
         // Guardamos la reserva en el usuario.
         if (reserva1 == null) this.setReserva1(reserva);
         else this.setReserva2(reserva);
