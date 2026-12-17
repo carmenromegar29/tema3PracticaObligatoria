@@ -243,10 +243,10 @@ public class Reserva {
         if ((alojamiento1 != null && alojamiento1.noDisponiblePeroCaben(this)) ||
                 (alojamiento2 != null && alojamiento2.noDisponiblePeroCaben(this))) {
             texto = "\nAlojamientos sin disponibilidad en esas fechas:\n";
-            if (alojamiento1 != null && alojamiento1.disponibleYCaben(this)) {
+            if (alojamiento1 != null && alojamiento1.noDisponiblePeroCaben(this)) {
                 texto += alojamiento1.pintaViviendaUsuario(noches);
             }
-            if (alojamiento2 != null && alojamiento2.disponibleYCaben(this)) {
+            if (alojamiento2 != null && alojamiento2.noDisponiblePeroCaben(this)) {
                 texto += alojamiento2.pintaViviendaUsuario(noches);
             }
             return texto;
